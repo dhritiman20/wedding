@@ -2957,3 +2957,36 @@ body:not(.intro-locked)::after {
     animation: none !important;
   }
 }
+
+
+/* DEFINITIVE KD OPENING PULSE — scale the complete button as one unit.
+   The individual CSS scale property avoids conflicting with the existing
+   !important centring transform. The logo and divider scale together. */
+.intro-screen:not(.is-opening) .intro-logo-button {
+  animation: kdWholeMonogramPulse 2.5s ease-in-out infinite !important;
+  transform-origin: center center !important;
+  will-change: scale;
+}
+
+@keyframes kdWholeMonogramPulse {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.10; }
+}
+
+@media (max-width: 600px) {
+  @keyframes kdWholeMonogramPulse {
+    0%, 100% { scale: 1; }
+    50% { scale: 1.25; }
+  }
+}
+
+/* Divider remains static relative to the logo and scales with its parent. */
+.intro-screen .intro-logo-button::after {
+  animation: none !important;
+}
+
+/* Stop the complete monogram only when the doors start opening. */
+.intro-screen.is-opening .intro-logo-button {
+  animation: none !important;
+  will-change: auto;
+}
