@@ -4,12 +4,13 @@
 
 /* Darleston calligraphy font */
 @font-face {
-  font-family: "Darleston"/* =========================================================
-   WEDDING INVITATION — CUSTOM STYLES
-   ========================================================= */
+  font-family: "Darleston";
+  src: url("../assets/fonts/Darleston.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
 
-/* Darleston calligraphy font */
-@font-face {
+
   font-family: "Darleston";
   src: url("../assets/fonts/Darleston.otf") format("opentype");
   font-weight: normal;
@@ -5875,4 +5876,102 @@ body:not(.intro-locked)::after {
   .invitation-message {
     margin-top: clamp(9rem, 18vh, 11rem) !important;
   }
+}
+
+
+/* =========================================================
+   DECEMBER 6 — RESTORE TYPOGRAPHY, OPENING LOGO PULSE AND LEAF GLOW
+   ========================================================= */
+
+/* The hero names use the supplied Darleston calligraphy font. */
+.hero h1,
+.hero h1 .name-line {
+  font-family: "Darleston", "Pinyon Script", cursive !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  text-transform: none !important;
+}
+
+/* Keep the opening monogram fixed in place; animate only its artwork.
+   A 7.5% scale pulse every 2.5 seconds avoids the earlier oversized jump
+   and prevents the logo from drifting sideways. */
+.intro-screen .intro-logo-button {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+  display: block !important;
+  background: transparent !important;
+  animation: none !important;
+}
+
+.intro-screen .intro-logo-button img {
+  display: block !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 47% !important;
+  width: min(44vw, 760px) !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center center !important;
+  filter: none !important;
+  animation: openingKDLogoPulse 2.5s ease-in-out infinite !important;
+  will-change: transform;
+  pointer-events: none !important;
+}
+
+@keyframes openingKDLogoPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50%      { transform: translate(-50%, -50%) scale(1.075); }
+}
+
+.intro-screen.is-opening .intro-logo-button {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.intro-screen.is-opening .intro-logo-button img {
+  animation: none !important;
+}
+
+@media (max-width: 600px) {
+  .intro-screen .intro-logo-button img {
+    width: min(44vw, 300px) !important;
+    top: 47% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen .intro-logo-button img {
+    animation: none !important;
+  }
+}
+
+/* Re-enable the floating leaves (they were hidden by an earlier
+   temporary layout rule) and restore their soft champagne glow. */
+.floating-leaves {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+.floating-leaves .leaf {
+  display: block !important;
+  background: linear-gradient(135deg, #f7edcf 0%, #ddc58b 55%, #b89550 100%) !important;
+  box-shadow:
+    0 0 6px rgba(221, 190, 112, .52),
+    0 0 14px rgba(221, 190, 112, .38),
+    0 0 22px rgba(221, 190, 112, .20) !important;
+  filter:
+    drop-shadow(0 0 3px rgba(238, 214, 155, .62))
+    drop-shadow(0 0 9px rgba(221, 190, 112, .38)) !important;
 }
