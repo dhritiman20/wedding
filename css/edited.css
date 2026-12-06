@@ -2886,3 +2886,18 @@ body:not(.intro-locked)::after {
     animation: none !important;
   }
 }
+/* Wedding invitation spacing adjustment — append to the END of css/edited.css */
+
+@media (max-width: 600px) {
+  /* Pull the invitation section upward to remove the crossed-out blank area.
+     The date/hero styling itself remains unchanged. */
+  .invitation-message {
+    margin-top: -36vh !important;
+  }
+
+  /* Add breathing room after “The beginning of our Forever”. */
+  .invitation-message .invitation-request {
+    margin-bottom: 2rem !important;
+  }
+}
+
