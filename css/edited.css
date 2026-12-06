@@ -2823,25 +2823,24 @@ body:not(.intro-locked)::after {
   }
 }
 
-
-
 /* =========================================================
-   OPENING KD MONOGRAM — SINGLE DEFINITIVE PULSE
-   Only the transparent logo artwork and its divider pulse.
-   The button remains the full-screen click target.
+   OPENING KD MONOGRAM — DEFINITIVE PULSE + DIVIDER ALIGNMENT
+   Only the opening monogram and its centre divider are affected.
    ========================================================= */
 
 .intro-screen .intro-logo-button {
   animation: none !important;
 }
 
-.intro-screen .intro-logo-button img,
-.intro-screen .intro-logo-button::after {
+/* Logo and divider use the same centre point and pulse timing. */
+.intro-screen .intro-logo-button img {
   transform-origin: 50% 50% !important;
-  animation: openingKDGentlePulse 2.5s ease-in-out infinite !important;
+  animation: openingKDPulse 2.5s ease-in-out infinite !important;
   will-change: transform;
 }
 
+/* Divider is positioned against the full-screen logo button.
+   Its centre is locked to the logo image's centre (47% viewport height). */
 .intro-screen .intro-logo-button::after {
   content: "" !important;
   position: absolute !important;
@@ -2853,6 +2852,10 @@ body:not(.intro-locked)::after {
   opacity: .95 !important;
   pointer-events: none !important;
   z-index: 10 !important;
+  transform: translate3d(-50%, -50%, 0) scale(1) !important;
+  transform-origin: 50% 50% !important;
+  animation: openingKDPulse 2.5s ease-in-out infinite !important;
+  will-change: transform;
 }
 
 @media (max-width: 600px) {
@@ -2861,15 +2864,17 @@ body:not(.intro-locked)::after {
   }
 }
 
-@keyframes openingKDGentlePulse {
+/* 15% peak enlargement. Translation remains fixed, preventing drift. */
+@keyframes openingKDPulse {
   0%, 100% {
     transform: translate3d(-50%, -50%, 0) scale(1);
   }
   50% {
-    transform: translate3d(-50%, -50%, 0) scale(1.008);
+    transform: translate3d(-50%, -50%, 0) scale(1.15);
   }
 }
 
+/* Stop the pulse as the doors begin opening. */
 .intro-screen.is-opening .intro-logo-button img,
 .intro-screen.is-opening .intro-logo-button::after {
   animation: none !important;
