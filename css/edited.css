@@ -1355,11 +1355,15 @@ body:not(.intro-locked)::before {
   background-repeat: no-repeat !important;
   background-size: 100vw 100dvh !important;
   background-position: center 34% !important;
-  }
+  animation: openingMonogramPulse 3.2s ease-in-out infinite !important;
+}
 .intro-screen .intro-logo-button img {
   display: none !important;
 }
-
+@keyframes openingMonogramPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.045); }
+}
 .intro-screen.is-opening .intro-logo-button {
   opacity: 0 !important;
   animation: none !important;
@@ -1413,9 +1417,13 @@ body:not(.intro-locked)::before {
   transform: translate(-50%, -50%) scale(1);
   transform-origin: center center;
   filter: brightness(0) saturate(100%) invert(11%) sepia(52%) saturate(2790%) hue-rotate(257deg) brightness(78%) contrast(105%) !important;
+  animation: openingKDLogoPulse 3.2s ease-in-out infinite !important;
   pointer-events: none !important;
 }
-
+@keyframes openingKDLogoPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.055); }
+}
 .intro-screen.is-opening .intro-logo-button {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -2053,6 +2061,7 @@ body:not(.intro-locked)::after {
   transform: translate(-50%, -50%) !important;
   background: transparent !important;
   background-image: none !important;
+  animation: openingMonogramPulse 3.2s ease-in-out infinite !important;
   z-index: 7 !important;
 }
 .intro-screen .intro-logo-button img {
@@ -2823,24 +2832,7 @@ body:not(.intro-locked)::after {
   }
 }
 
-/* =========================================================
-   OPENING KD MONOGRAM — DEFINITIVE PULSE + DIVIDER ALIGNMENT
-   Only the opening monogram and its centre divider are affected.
-   ========================================================= */
-
-.intro-screen .intro-logo-button {
-  animation: none !important;
-}
-
-/* Logo and divider use the same centre point and pulse timing. */
-.intro-screen .intro-logo-button img {
-  transform-origin: 50% 50% !important;
-  animation: openingKDPulse 2.5s ease-in-out infinite !important;
-  will-change: transform;
-}
-
-/* Divider is positioned against the full-screen logo button.
-   Its centre is locked to the logo image's centre (47% viewport height). */
+/* Restore the fine vertical divider between the K and D in the opening monogram. */
 .intro-screen .intro-logo-button::after {
   content: "" !important;
   position: absolute !important;
@@ -2849,32 +2841,49 @@ body:not(.intro-locked)::after {
   width: 1.5px !important;
   height: clamp(24px, 3.6vw, 60px) !important;
   background: #b8872d !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+  transform-origin: center center !important;
   opacity: .95 !important;
+  animation: openingKDLogoPulse 3.2s ease-in-out infinite !important;
   pointer-events: none !important;
   z-index: 10 !important;
-  transform: translate3d(-50%, -50%, 0) scale(1) !important;
-  transform-origin: 50% 50% !important;
-  animation: openingKDPulse 2.5s ease-in-out infinite !important;
-  will-change: transform;
 }
-
 @media (max-width: 600px) {
   .intro-screen .intro-logo-button::after {
     height: clamp(22px, 7vw, 34px) !important;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen .intro-logo-button::after {
+    animation: none !important;
+  }
+}
+/* FINAL FIX — synchronised KD logo and divider pulse */
+.intro-screen .intro-logo-button {
+  animation: none !important;
+}
 
-/* 15% peak enlargement. Translation remains fixed, preventing drift. */
-@keyframes openingKDPulse {
+.intro-screen .intro-logo-button img,
+.intro-screen .intro-logo-button::after {
+  animation: kdSynchronizedPulse 3.2s ease-in-out infinite !important;
+  animation-delay: 0s !important;
+  transform-origin: center center !important;
+}
+
+.intro-screen .intro-logo-button img,
+.intro-screen .intro-logo-button::after {
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+@keyframes kdSynchronizedPulse {
   0%, 100% {
-    transform: translate3d(-50%, -50%, 0) scale(1);
+    transform: translate(-50%, -50%) scale(1);
   }
   50% {
-    transform: translate3d(-50%, -50%, 0) scale(1.15);
+    transform: translate(-50%, -50%) scale(1.075);
   }
 }
 
-/* Stop the pulse as the doors begin opening. */
 .intro-screen.is-opening .intro-logo-button img,
 .intro-screen.is-opening .intro-logo-button::after {
   animation: none !important;
@@ -2886,18 +2895,41 @@ body:not(.intro-locked)::after {
     animation: none !important;
   }
 }
-/* Wedding invitation spacing adjustment — append to the END of css/edited.css */
 
+/* DECEMBER 6 — mobile invitation vertical spacing.
+   Reduce only the gap between the cover date and invitation wording,
+   then add a clearer pause before the bride's name. */
 @media (max-width: 600px) {
-  /* Pull the invitation section upward to remove the crossed-out blank area.
-     The date/hero styling itself remains unchanged. */
-  .invitation-message {
-    margin-top: -36vh !important;
+  .hero {
+    min-height: 82svh !important;
+    min-height: 82dvh !important;
   }
 
-  /* Add breathing room after “The beginning of our Forever”. */
+  .invitation-message {
+    min-height: auto !important;
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.5rem !important;
+    justify-content: flex-start !important;
+  }
+
+  .invitation-message .invitation-request {
+    margin-bottom: 2.1rem !important;
+  }
+}
+
+/* Keep the added pause after the invitation wording on larger screens too. */
+@media (min-width: 601px) {
   .invitation-message .invitation-request {
     margin-bottom: 2rem !important;
   }
 }
 
+
+/* MOBILE: keep the invitation wording below the opening cover.
+   This adds breathing room after the date ornament without moving the
+   centred names/date group or changing the invitation's typography. */
+@media (max-width: 600px) {
+  .invitation-message {
+    margin-top: clamp(9rem, 18vh, 11rem) !important;
+  }
+}
