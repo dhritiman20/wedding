@@ -2990,3 +2990,69 @@ body:not(.intro-locked)::after {
   animation: none !important;
   will-change: auto;
 }
+
+/* KD OPENING LOGO PULSE — FINAL CORRECTION
+   Add this block at the VERY END of css/edited.css.
+   It overrides the older competing pulse rules without changing the
+   logo's base dimensions, floral artwork, door layout, or tap prompt. */
+
+/* The button remains a full-screen, fixed-centre click target.
+   Only the logo image and the K|D divider are animated. */
+.intro-screen .intro-logo-button {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;a
+  left: 0 !important;
+  transform: none !important;
+  animation: none !important;
+  overflow: visible !important;
+}
+
+/* Preserve the existing logo size and exact centre point.
+   Crucially, the centring translate is included in EVERY keyframe. */
+.intro-screen .intro-logo-button img {
+  position: absolute !important;
+  left: 50% !important;
+  top: 47% !important;
+  transform: translate3d(-50%, -50%, 0) scale(1) !important;
+  transform-origin: 50% 50% !important;
+  animation: kdGentlePulse 2.5s ease-in-out infinite !important;
+  will-change: transform;
+}
+
+/* The divider follows the exact same timing and scale as the logo. */
+.intro-screen .intro-logo-button::after {
+  left: 50% !important;
+  top: 47% !important;
+  transform: translate3d(-50%, -50%, 0) scale(1) !important;
+  transform-origin: 50% 50% !important;
+  animation: kdGentlePulse 2.5s ease-in-out infinite !important;
+  will-change: transform;
+}
+
+/* Subtle 3.5% expansion, not the previous 12–25% jumps.
+   Including translate in each frame prevents horizontal/vertical drift. */
+@keyframes kdGentlePulse {
+  0%, 100% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-50%, -50%, 0) scale(1.035);
+  }
+}
+
+/* Stop both animations as soon as the invitation opens. */
+.intro-screen.is-opening .intro-logo-button img,
+.intro-screen.is-opening .intro-logo-button::after {
+  animation: none !important;
+}
+
+/* Respect the device's reduced-motion setting. */
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen .intro-logo-button img,
+  .intro-screen .intro-logo-button::after {
+    animation: none !important;
+  }
+}
