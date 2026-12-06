@@ -2895,3 +2895,65 @@ body:not(.intro-locked)::after {
     animation: none !important;
   }
 }
+
+
+/* =========================================================
+   FINAL OPENING MONOGRAM PULSE — DECEMBER 6
+   Animate the transparent KD artwork and its divider with
+   the same keyframes so they stay perfectly synchronised.
+   Mobile pulse reaches 125% every 2.5 seconds.
+   ========================================================= */
+
+.intro-screen .intro-logo-button img,
+.intro-screen .intro-logo-button::after {
+  animation-name: kdOpeningPulseFinal !important;
+  animation-duration: 2.5s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-iteration-count: infinite !important;
+  animation-delay: 0s !important;
+  animation-fill-mode: both !important;
+  transform-origin: center center !important;
+}
+
+/* Keep the image's centring translation while it scales. */
+.intro-screen .intro-logo-button img {
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+/* Keep the divider centred on the same axis as the logo. */
+.intro-screen .intro-logo-button::after {
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+@keyframes kdOpeningPulseFinal {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.10);
+  }
+}
+
+@media (max-width: 600px) {
+  @keyframes kdOpeningPulseFinal {
+    0%, 100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.25);
+    }
+  }
+}
+
+/* Do not animate once the opening doors begin to move. */
+.intro-screen.is-opening .intro-logo-button img,
+.intro-screen.is-opening .intro-logo-button::after {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen .intro-logo-button img,
+  .intro-screen .intro-logo-button::after {
+    animation: none !important;
+  }
+}
