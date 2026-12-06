@@ -1,0 +1,2959 @@
+/* =========================================================
+   WEDDING INVITATION — CUSTOM STYLES
+   ========================================================= */
+
+/* Darleston calligraphy font */
+@font-face {
+  font-family: "Darleston";
+  src: url("../assets/fonts/Darleston.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+html { min-height: 100%; }
+body {
+  position: relative;
+  min-height: 100vh;
+  background-color: #f4ecd9 !important;
+}
+body::before { opacity: 0.35 !important; }
+.invitation-page { position: relative; min-height: 100vh; }
+
+.ambient-particles, .floating-leaves, .light-sweep {
+  position: fixed; inset: 0; pointer-events: none;
+}
+.ambient-particles { z-index: 0; overflow: hidden; }
+.ambient-particles::before, .ambient-particles::after {
+  content: ""; position: absolute; inset: -20%;
+  background-image:
+    radial-gradient(circle, rgba(170,145,70,.28) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(170,145,70,.18) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(170,145,70,.22) 1.2px, transparent 1.7px);
+  background-size: 140px 140px, 190px 190px, 240px 240px;
+  background-position: 20px 30px, 80px 100px, 140px 60px;
+  opacity: .45; animation: ambientDrift 28s linear infinite;
+}
+.ambient-particles::after { opacity: .25; transform: scale(1.15); animation-duration: 40s; animation-direction: reverse; }
+@keyframes ambientDrift {
+  0%,100% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(18px,-25px,0); }
+}
+.floating-leaves { z-index: 0; overflow: hidden; }
+.leaf {
+  position: absolute; display: block; width: 13px; height: 27px;
+  background: #d4a72c; border-radius: 100% 0 100% 0;
+  transform-origin: center bottom; opacity: 0;
+  box-shadow: 0 0 5px rgba(212,167,44,.35);
+}
+.leaf-1 { left:12%; top:18%; animation:leafDrift1 18s ease-in-out infinite; }
+.leaf-2 { left:82%; top:28%; width:10px; height:22px; animation:leafDrift2 23s ease-in-out 4s infinite; }
+.leaf-3 { left:24%; top:72%; width:11px; height:24px; animation:leafDrift3 20s ease-in-out 7s infinite; }
+.leaf-4 { left:73%; top:67%; width:9px; height:20px; animation:leafDrift4 25s ease-in-out 2s infinite; }
+.leaf-5 { left:48%; top:12%; width:8px; height:18px; animation:leafDrift5 27s ease-in-out 10s infinite; }
+@keyframes leafDrift1 {
+  0%,100% { opacity:0; transform:translate(0,0) rotate(25deg); }
+  15% { opacity:.28; }
+  50% { opacity:.20; transform:translate(45px,75px) rotate(105deg); }
+  85% { opacity:.08; }
+}
+@keyframes leafDrift2 {
+  0%,100% { opacity:0; transform:translate(0,0) rotate(-20deg); }
+  18% { opacity:.24; }
+  55% { opacity:.16; transform:translate(-55px,95px) rotate(-110deg); }
+  88% { opacity:0; }
+}
+@keyframes leafDrift3 {
+  0%,100% { opacity:0; transform:translate(0,0) rotate(40deg); }
+  20% { opacity:.25; }
+  55% { opacity:.17; transform:translate(60px,-65px) rotate(140deg); }
+  90% { opacity:0; }
+}
+@keyframes leafDrift4 {
+  0%,100% { opacity:0; transform:translate(0,0) rotate(-35deg); }
+  18% { opacity:.22; }
+  55% { opacity:.15; transform:translate(-70px,-80px) rotate(-125deg); }
+  90% { opacity:0; }
+}
+@keyframes leafDrift5 {
+  0%,100% { opacity:0; transform:translate(0,0) rotate(15deg); }
+  20% { opacity:.20; }
+  55% { opacity:.12; transform:translate(-30px,100px) rotate(90deg); }
+  90% { opacity:0; }
+}
+.leaf-6 { left:35%; top:35%; width:10px; height:22px; animation:leafDrift3 21s ease-in-out 3s infinite; }
+.leaf-7 { left:65%; top:45%; width:12px; height:25px; animation:leafDrift5 24s ease-in-out 6s infinite; }
+.leaf-8 { left:15%; top:55%; width:9px; height:19px; animation:leafDrift1 19s ease-in-out 9s infinite; }
+.leaf-9 { left:88%; top:78%; width:11px; height:23px; animation:leafDrift2 26s ease-in-out 5s infinite; }
+.leaf-10 { left:55%; top:85%; width:10px; height:21px; animation:leafDrift4 22s ease-in-out 12s infinite; }
+
+.light-sweep { z-index:0; overflow:hidden; }
+.light-sweep::before {
+  content:""; position:absolute; top:-20%; left:-30%; width:35%; height:140%;
+  background:linear-gradient(90deg,transparent,rgba(196,165,82,.045),transparent);
+  transform:rotate(12deg); animation:lightSweep 20s ease-in-out infinite;
+}
+@keyframes lightSweep {
+  0%,70% { left:-35%; opacity:0; }
+  76% { opacity:1; }
+  90%,100% { left:115%; opacity:0; }
+}
+
+.hero, .story, .countdown, .schedule, .gallery, .quote, .footer { position:relative; z-index:3; }
+.hero {
+  display:flex !important; flex-direction:column !important; align-items:center !important;
+  justify-content:center !important; text-align:center !important;
+}
+.monogram {
+  width:16.5rem !important; height:16.5rem !important; position:relative !important;
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  border:none !important; border-radius:0 !important; box-sizing:border-box !important;
+  overflow:visible !important; margin:0 auto 1rem auto !important; flex:none !important;
+}
+.monogram::before, .monogram::after { content:none !important; display:none !important; }
+.monogram-image {
+  display:block !important; width:16.5rem !important; height:16.5rem !important;
+  object-fit:contain !important; border:none !important; border-radius:0 !important; margin:0 auto !important;
+}
+.hero h1, .hero-names h1 {
+  position:static !important; font-family:"Darleston" !important;
+  font-size:clamp(3.25rem,6vw,5.625rem) !important; font-weight:normal !important;
+  line-height:.9 !important; letter-spacing:.04em !important; text-transform:none !important;
+  text-align:center !important; margin:0 !important;
+}
+.hero h1 .name-line { display:block !important; }
+.hero h1 .amp {
+  display:block !important; position:static !important; font-family:"Darleston" !important;
+  font-size:42px !important; line-height:1 !important; letter-spacing:0 !important;
+  margin:8px 0 5px !important; text-transform:none !important;
+}
+.hero .amp::before, .hero .amp::after, .hero-names .amp::before, .hero-names .amp::after { content:none !important; display:none !important; }
+.hero .hero-date { position:static !important; margin:.7rem 0 0 !important; text-align:center !important; }
+.date-ornament {
+  display:flex; align-items:center; justify-content:center; gap:.45rem; margin:1.1rem auto 0;
+  color:#242019; width:10rem; position:relative; z-index:4;
+}
+.ornament-line { display:block; height:1px; flex:1; background:#242019; }
+.ornament-star { font-size:1.2rem; line-height:1; }
+.scroll-hint, .scroll-hint span { display:none !important; }
+
+.botanical-frame {
+  position:absolute; width:clamp(150px,22vw,320px); aspect-ratio:3 / 2;
+  background-image:url("../assets/img/botanical%20frame.png"); background-repeat:no-repeat;
+  background-size:200% 200%; pointer-events:none; user-select:none; z-index:2;
+}
+.corner-tl { top:0; left:0; background-position:left top; }
+.corner-tr { top:0; right:0; background-position:right top; }
+.corner-bl { bottom:0; left:0; background-position:left bottom; }
+.corner-br { bottom:0; right:0; background-position:right bottom; }
+
+@media (max-width:600px) {
+  .monogram { width:13rem !important; height:13rem !important; }
+  .monogram-image { width:13rem !important; height:13rem !important; }
+  .hero h1, .hero-names h1 { font-size:clamp(3.7rem,11.5vw,4.35rem) !important; line-height:.92 !important; letter-spacing:.02em !important; }
+  .hero h1 .amp { font-size:40px !important; margin:6px 0 4px !important; }
+  .botanical-frame { width:36vw; }
+}
+
+/* OPENING SCREEN — hinged double doors */
+body.intro-locked { overflow:hidden; }
+.intro-screen {
+  position:fixed; inset:0; width:100%; height:100vh; height:100dvh;
+  overflow:hidden; background:#f4ecd9 !important; perspective:1600px; z-index:10000; isolation:isolate;
+}
+.intro-screen[hidden] { display:none !important; }
+.intro-door {
+  position:absolute; top:0; bottom:0; width:50.2%; background:#f4ecd9 !important; z-index:2;
+  backface-visibility:hidden; transform-style:preserve-3d;
+  transition:transform 1350ms cubic-bezier(.68,.02,.22,1); will-change:transform;
+}
+
+.intro-door-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1px solid rgba(105, 88, 52, 0.24);
+  box-shadow: inset -5px 0 9px -7px rgba(65, 49, 25, 0.42);
+}
+
+.intro-door-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1px solid rgba(105, 88, 52, 0.24);
+  box-shadow: inset 5px 0 9px -7px rgba(65, 49, 25, 0.42);
+}
+
+.intro-screen.is-opening .intro-door-left { transform:rotateY(-112deg); }
+.intro-screen.is-opening .intro-door-right { transform:rotateY(112deg); }
+
+.intro-botanical {
+  position:absolute; display:block; width:clamp(120px,18vw,245px); height:auto;
+  pointer-events:none; user-select:none; z-index:4;
+}
+.intro-botanical.corner-tr { top:0; right:0; transform:rotate(180deg); transform-origin:center; }
+.intro-botanical.corner-bl { bottom:0; left:0; }
+
+.intro-logo-button {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:clamp(130px,20vw,230px); height:clamp(130px,20vw,230px); padding:0; border:0;
+  background:transparent; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; z-index:5; -webkit-tap-highlight-color:transparent; transition: opacity 250ms ease, transform 250ms ease;
+}
+.intro-logo-button img { display:block; width:100%; height:100%; object-fit:contain; }
+.intro-tap-hint {
+  position:absolute; top:calc(50% + clamp(65px,10vw,115px) + 18px); left:50%;
+  transform:translateX(-50%); margin:0; color:#786b4b; font-family:"Karla",sans-serif;
+  font-size:.78rem; font-weight:400; letter-spacing:.18em; text-transform:uppercase;
+  white-space:nowrap; pointer-events:none; user-select:none; z-index:5; transition:opacity 250ms ease;
+}
+.intro-logo-button:hover {
+  transform: translate(-50%, -50%);
+}
+.intro-logo-button:focus-visible { outline:2px solid #b79a53; outline-offset:8px; border-radius:50%; }
+.intro-screen.is-opening .intro-logo-button { opacity:0; transform:translate(-50%,-50%) scale(.94); pointer-events:none; }
+.intro-screen.is-opening .intro-tap-hint { opacity:0; }
+@media (max-width:600px) {
+  .intro-botanical { width:clamp(105px,30vw,175px); max-width:175px; }
+  .intro-logo-button { width:clamp(120px,34vw,175px); height:clamp(120px,34vw,175px); }
+  .intro-tap-hint { top:calc(50% + clamp(60px,17vw,88px) + 16px); font-size:.7rem; letter-spacing:.15em; }
+}
+@media (prefers-reduced-motion:reduce) { .intro-door, .intro-logo-button { transition-duration:1ms; } }
+
+/* Keep the user's bold date styling */
+.hero .hero-date, .footer .footer-date { font-weight:700 !important; color:#242019 !important; }
+
+/* FINAL FIX: compact corner flowers, independent of the doors */
+/* Opening screen: small flowers confined to opposite corners */
+.intro-screen img.intro-botanical {
+  position: absolute !important;
+  width: 110px !important;
+  max-width: 18vw !important;
+  height: auto !important;
+  object-fit: contain !important;
+  z-index: 4 !important;
+  pointer-events: none !important;
+}
+
+.intro-screen img.intro-botanical.corner-tr {
+  top: 12px !important;
+  right: 12px !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: rotate(180deg) !important;
+}
+
+.intro-screen img.intro-botanical.corner-bl {
+  bottom: 12px !important;
+  left: 12px !important;
+  right: auto !important;
+  top: auto !important;
+  transform: none !important;
+}
+
+@media (max-width: 600px) {
+  .intro-screen img.intro-botanical {
+    width: 85px !important;
+    max-width: 23vw !important;
+  }
+}
+
+
+/* Flowers attached to the animated door panels */
+.intro-screen .intro-door img.intro-flower {
+  position: absolute !important;
+  display: block !important;
+  width: clamp(100px, 13vw, 175px) !important;
+  max-width: 175px !important;
+  height: auto !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 4 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+/* Bottom-left flower follows the left door */
+.intro-screen .intro-door-left img.intro-flower-bottom-left {
+  left: 0 !important;
+  bottom: 0 !important;
+  right: auto !important;
+  top: auto !important;
+  transform: none !important;
+  transform-origin: bottom left !important;
+}
+
+/* Top-right flower follows the right door */
+.intro-screen .intro-door-right img.intro-flower-top-right {
+  right: 0 !important;
+  top: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: rotate(180deg) !important;
+  transform-origin: center center !important;
+}
+
+@media (max-width: 600px) {
+  .intro-screen .intro-door img.intro-flower {
+    width: clamp(78px, 22vw, 125px) !important;
+    max-width: 125px !important;
+  }
+}
+
+
+
+
+/* Continuous logo pulse — desktop and mobile */
+@keyframes logoInvitationPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+/* Animate the image, not the centred button */
+.intro-screen .intro-logo-button img {
+  animation: logoInvitationPulse 2s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+/* Stop pulsing when the invitation opens */
+.intro-screen.is-opening .intro-logo-button img {
+  animation: none !important;
+}
+
+/* Respect reduced-motion preferences */
+/* The opening monogram pulse is intentionally retained as requested. */
+
+
+/* =========================================================
+   CULTURAL THEME — ASSAMESE + TAI AITON INSPIRED
+   Conservative visual overrides. Existing layout,
+   opening doors, flowers and logo animation are preserved.
+   ========================================================= */
+
+:root {
+  --wedding-ivory: #fbf6f3;
+  --wedding-blush: #f6e8f2;
+  --wedding-lavender: #eadcf3;
+  --wedding-purple: #653078;
+  --wedding-deep-purple: #4b205f;
+  --wedding-gamusa-red: #b83e62;
+  --wedding-gamusa-blue: #405b91;
+  --wedding-text: #392b3b;
+}
+
+/* Overall page colour */
+body {
+  background-color: var(--wedding-ivory) !important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(222, 190, 235, .16), transparent 38%),
+    radial-gradient(ellipse at 88% 24%, rgba(246, 211, 229, .18), transparent 40%),
+    linear-gradient(135deg, #fbf6f3 0%, #f8eff8 48%, #fbf5f0 100%) !important;
+  color: var(--wedding-text);
+}
+
+body::before {
+  opacity: .16 !important;
+}
+
+.invitation-page {
+  background: transparent !important;
+}
+
+/* Remove the experimental top and bottom woven stripes.
+   The original botanical corner artwork remains unchanged. */
+.invitation-page::before,
+.invitation-page::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Preserve the existing botanical corners */
+.botanical-frame {
+  opacity: .88;
+}
+
+/* Main cover */
+.hero {
+  background: transparent !important;
+}
+
+.hero h1,
+.hero-names h1,
+.hero .hero-date,
+.footer .footer-date {
+  color: var(--wedding-deep-purple) !important;
+}
+
+.date-ornament {
+  color: var(--wedding-gamusa-red);
+}
+
+.ornament-line {
+  background: linear-gradient(90deg, var(--wedding-gamusa-blue), var(--wedding-gamusa-red));
+}
+
+/* Headings and text */
+.script-title {
+  color: var(--wedding-purple);
+}
+
+.story,
+.countdown,
+.schedule,
+.gallery,
+.quote {
+  color: var(--wedding-text);
+}
+
+/* IMPORTANT: keep all content sections transparent.
+   This removes the white rectangular panels from the previous version. */
+.story,
+.countdown,
+.event,
+.gallery,
+.quote,
+.countdown-grid,
+.cd-box {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Countdown: retain typography, remove white tiles */
+.cd-box {
+  border-color: rgba(101, 48, 120, .20);
+}
+
+.cd-num {
+  color: var(--wedding-deep-purple);
+}
+
+.cd-label {
+  color: var(--wedding-purple);
+}
+
+/* Schedule and location */
+.event-time,
+.event-name {
+  color: var(--wedding-deep-purple);
+}
+
+.btn-location {
+  background: var(--wedding-purple);
+  border-color: var(--wedding-purple);
+  color: #fff;
+}
+
+.btn-location:hover,
+.btn-location:focus-visible {
+  background: var(--wedding-deep-purple);
+  border-color: var(--wedding-deep-purple);
+}
+
+/* Gallery and quote */
+.gallery-grid img {
+  border-color: rgba(101, 48, 120, .20);
+}
+
+.quote p {
+  color: var(--wedding-deep-purple);
+}
+
+/* Footer */
+.footer {
+  color: var(--wedding-deep-purple);
+  border-top-color: rgba(101, 48, 120, .22);
+}
+
+/* Opening screen: palette only; door geometry and timing untouched */
+.intro-screen,
+.intro-door {
+  background-color: #f8eff8 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.30), transparent 70%),
+    linear-gradient(135deg, #fbf5f2 0%, #f4eaf7 100%) !important;
+}
+
+.intro-door-left {
+  border-right-color: rgba(101, 48, 120, .24);
+  box-shadow: inset -5px 0 9px -7px rgba(65, 49, 75, .38);
+}
+
+.intro-door-right {
+  border-left-color: rgba(101, 48, 120, .24);
+  box-shadow: inset 5px 0 9px -7px rgba(65, 49, 75, .38);
+}
+
+.intro-tap-hint {
+  color: var(--wedding-purple);
+}
+
+/* Traditional colour accents */
+.story-claim {
+  color: var(--wedding-gamusa-red);
+}
+
+.dress-code em {
+  color: var(--wedding-deep-purple);
+}
+
+/* Mobile: same transparent section treatment */
+@media (max-width: 600px) {
+  .story,
+  .countdown,
+  .event,
+  .gallery,
+  .quote,
+  .countdown-grid,
+  .cd-box {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+}
+
+
+/* FINAL VISUAL CORRECTIONS
+   Remove the footer separator and make both intro doors use one
+   identical flat colour so there is no gradient mismatch at the seam. */
+.footer {
+  border-top: 0 !important;
+}
+
+.intro-screen,
+.intro-screen .intro-door {
+  background: #f8eff8 !important;
+  background-color: #f8eff8 !important;
+  background-image: none !important;
+}
+
+
+/* =========================================================
+   BLUSH FLORAL FRAME + INTERACTIVE STORY CARD
+   Added as one final override layer. Existing door mechanics,
+   logo pulse, countdown, gallery and page layout are retained.
+   ========================================================= */
+:root {
+  --wedding-pink: #fad7f8;
+  --wedding-plum: #54205f;
+  --wedding-rose: #c987bd;
+  --wedding-paper: #fff7fc;
+}
+
+html, body {
+  background: var(--wedding-pink) !important;
+}
+body {
+  background-color: var(--wedding-pink) !important;
+  background-image: none !important;
+  color: var(--wedding-plum) !important;
+}
+body::before { display: none !important; }
+
+/* Full invitation background: same blush tone, floral corners, triple frame. */
+.invitation-page {
+  position: relative !important;
+  isolation: isolate;
+  background: var(--wedding-pink) !important;
+  min-height: 100vh;
+}
+.invitation-page .botanical-frame { display: none !important; }
+.invitation-page::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    url("../assets/img/pink-floral-top-right.png"),
+    url("../assets/img/pink-floral-bottom-left.png");
+  background-repeat: no-repeat, no-repeat;
+  background-position: top right, bottom left;
+  background-size: clamp(230px, 34vw, 470px) auto,
+                   clamp(230px, 34vw, 470px) auto;
+}
+.invitation-page::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 18px;
+  z-index: 4;
+  pointer-events: none;
+  border: 1px solid rgba(190, 112, 181, .78);
+  box-shadow:
+    0 0 0 5px transparent,
+    0 0 0 6px rgba(190, 112, 181, .62),
+    0 0 0 10px transparent,
+    0 0 0 11px rgba(190, 112, 181, .48);
+}
+
+/* Keep all content above the floral artwork. */
+.hero, .story, .countdown, .schedule, .gallery, .quote, .footer {
+  position: relative;
+  z-index: 3;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.hero h1, .hero .hero-date, .script-title, .event-time, .event-name,
+.event-venue, .event-address, .quote p, .footer, .footer-names,
+.footer-date, .dress-code em {
+  color: var(--wedding-plum) !important;
+}
+.footer { border-top: 0 !important; }
+.date-ornament { color: var(--wedding-plum) !important; }
+.ornament-line { background: var(--wedding-rose) !important; }
+.story-claim { color: #a52d70 !important; }
+.btn-location {
+  background: var(--wedding-plum) !important;
+  border-color: var(--wedding-plum) !important;
+  color: #fff !important;
+}
+
+/* Opening screen uses the same pink and matching corner flowers. */
+.intro-screen, .intro-door {
+  background: var(--wedding-pink) !important;
+  background-image: none !important;
+}
+.intro-door-left {
+  border-right-color: rgba(190, 112, 181, .45) !important;
+  box-shadow: inset -5px 0 9px -7px rgba(84, 32, 95, .28) !important;
+}
+.intro-door-right {
+  border-left-color: rgba(190, 112, 181, .45) !important;
+  box-shadow: inset 5px 0 9px -7px rgba(84, 32, 95, .28) !important;
+}
+.intro-screen .intro-door img.intro-flower {
+  width: clamp(150px, 29vw, 350px) !important;
+  max-width: 350px !important;
+}
+.intro-screen .intro-tap-hint { color: var(--wedding-plum) !important; }
+.intro-screen::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  z-index: 6;
+  pointer-events: none;
+  border: 1px solid rgba(190, 112, 181, .78);
+  box-shadow:
+    0 0 0 5px transparent,
+    0 0 0 6px rgba(190, 112, 181, .62),
+    0 0 0 10px transparent,
+    0 0 0 11px rgba(190, 112, 181, .48);
+  transition: opacity 500ms ease;
+}
+.intro-screen.is-opening::after { opacity: 0; }
+
+/* Story card: tap/click to rotate from cover to letter. */
+.story {
+  padding: clamp(3rem, 7vw, 6rem) 20px !important;
+  text-align: center;
+}
+.story-card {
+  width: min(100%, 660px);
+  margin: 0 auto;
+  perspective: 1400px;
+}
+.story-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 470px;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(.2,.72,.2,1);
+}
+.story.is-open .story-card-inner { transform: rotateY(180deg); }
+.story-card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 30px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.story-card-front {
+  background: linear-gradient(135deg, #9e214c 0%, #74132f 58%, #58142e 100%);
+  box-shadow: 0 22px 48px rgba(91, 25, 62, .22), inset 0 1px 9px rgba(255,255,255,.22);
+}
+.story-card-open {
+  width: 100%;
+  min-height: 470px;
+  padding: 42px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border: 0;
+  background: transparent;
+  color: #fff7fb;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.story-card-heart { font-size: 2.4rem; line-height: 1; }
+.story-card-label {
+  font-family: "Karla", sans-serif;
+  font-size: .85rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.story-card-title {
+  font-family: "Parisienne", "Darleston", cursive;
+  font-size: clamp(3.2rem, 7vw, 4.6rem);
+  line-height: 1;
+}
+.story-card-prompt {
+  margin-top: 8px;
+  font-family: "Karla", sans-serif;
+  font-size: 1rem;
+}
+@keyframes storyPromptPulse {
+  0%, 100% { opacity: .78; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.09); }
+}
+.story-card-prompt {
+  animation: storyPromptPulse 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+.story-card-open:hover { filter: brightness(1.06); }
+.story-card-open:focus-visible, .story-card-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -8px;
+  border-radius: 24px;
+}
+.story-card-back {
+  transform: rotateY(180deg);
+  padding: clamp(26px, 5vw, 54px);
+  background: rgba(255, 248, 253, .96);
+  border: 1px solid rgba(190, 112, 181, .34);
+  box-shadow: 0 22px 48px rgba(91, 25, 62, .13);
+}
+.story-letter-content {
+  width: min(100%, 520px);
+  color: #573b50;
+  text-align: center;
+}
+.story-letter-kicker {
+  margin: 0 0 12px !important;
+  font-family: "Karla", sans-serif;
+  font-size: .82rem !important;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #7b294e !important;
+}
+.story-letter-content h3 {
+  margin: 0 0 18px !important;
+  font-family: "Pinyon Script", "Darleston", cursive;
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 400;
+  color: #48233f;
+}
+.story-letter-content p:not(.story-letter-kicker):not(.story-claim):not(.story-letter-signoff) {
+  margin: 0 0 14px !important;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.05rem, 2.3vw, 1.3rem);
+  line-height: 1.5;
+  color: #5b4b59;
+}
+.story-letter-content .story-claim {
+  margin: 22px 0 8px !important;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 3vw, 1.8rem) !important;
+  line-height: 1.25;
+  letter-spacing: .025em;
+  color: #a52d70 !important;
+}
+.story-letter-content .story-claim span {
+  display: inline-block;
+  margin-top: 3px;
+  font-family: "Karla", sans-serif;
+  font-size: clamp(1.55rem, 3.5vw, 2.05rem);
+  font-weight: 500;
+  letter-spacing: .22em;
+  color: #7b294e;
+}
+.story-card-close {
+  margin-top: 18px;
+  padding: 9px 18px;
+  border: 1px solid rgba(123, 41, 78, .45);
+  border-radius: 999px;
+  background: transparent;
+  color: #722344;
+  font: 500 .8rem "Karla", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .invitation-page::before {
+    background-size: min(48vw, 235px) auto, min(48vw, 235px) auto;
+  }
+  .invitation-page::after { inset: 10px; }
+  .intro-screen .intro-door img.intro-flower {
+    width: clamp(118px, 37vw, 220px) !important;
+    max-width: 220px !important;
+  }
+  .intro-screen::after { inset: 9px; }
+  .story { padding: 3rem 18px !important; }
+  .story-card-inner { min-height: 530px; }
+  .story-card-open { min-height: 530px; }
+  .story-card-face { border-radius: 23px; }
+  .story-card-back { padding: 24px 20px; }
+  .story-letter-content p:not(.story-letter-kicker):not(.story-claim):not(.story-letter-signoff) {
+    font-size: 1.03rem;
+    line-height: 1.42;
+    margin-bottom: 10px !important;
+  }
+  .story-card-close { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-card-inner { transition-duration: 1ms; }
+  .story-card-prompt { animation: none; }
+}
+
+
+/* =========================================================
+   WEDDING PHOTO CAROUSEL — centred hero with soft silhouettes
+   ========================================================= */
+.gallery-carousel {
+  position: relative !important;
+  width: min(100%, 1040px) !important;
+  margin: 28px auto 0 !important;
+  padding: 0 4px 22px !important;
+  overflow: hidden !important;
+  touch-action: pan-y !important;
+}
+.gallery-carousel .gallery-grid {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: clamp(300px, 48vw, 560px) !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+}
+.gallery-carousel .gallery-grid .gallery-slide {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  display: block !important;
+  width: min(66%, 720px) !important;
+  height: 88% !important;
+  margin: 0 !important;
+  object-fit: cover !important;
+  border: 1px solid rgba(123, 41, 78, .22) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 42px rgba(91, 25, 62, .18) !important;
+  opacity: 0 !important;
+  filter: blur(7px) saturate(.45) brightness(.72) !important;
+  transform: translate(-50%, -50%) scale(.55) !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  transition: transform 520ms cubic-bezier(.2,.75,.25,1), opacity 520ms ease, filter 520ms ease !important;
+  cursor: pointer !important;
+}
+.gallery-carousel .gallery-grid .gallery-slide.is-active {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+  z-index: 3 !important;
+  pointer-events: auto !important;
+}
+.gallery-carousel .gallery-grid .gallery-slide.is-prev {
+  opacity: .15 !important;
+  filter: blur(9px) grayscale(1) saturate(0) brightness(.68) !important;
+  transform: translate(calc(-50% - 70%), -50%) scale(.25) !important;
+  z-index: 2 !important;
+  pointer-events: auto !important;
+}
+.gallery-carousel .gallery-grid .gallery-slide.is-next {
+  opacity: .15 !important;
+  filter: blur(9px) grayscale(1) saturate(0) brightness(.68) !important;
+  transform: translate(calc(-50% + 70%), -50%) scale(.25) !important;
+  z-index: 2 !important;
+  pointer-events: auto !important;
+}
+.gallery-arrow {
+  position: absolute !important;
+  top: 44% !important;
+  z-index: 5 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 42px !important;
+  height: 42px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(123, 41, 78, .32) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 246, 251, .86) !important;
+  color: #7b294e !important;
+  font-size: 1.05rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 14px rgba(91, 25, 62, .12) !important;
+}
+.gallery-arrow-prev { left: 10px !important; }
+.gallery-arrow-next { right: 10px !important; }
+.gallery-arrow:hover { background: #fff !important; transform: scale(1.05); }
+.gallery-pagination {
+  position: relative !important;
+  z-index: 6 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 9px !important;
+  margin: 14px auto 0 !important;
+}
+.gallery-pagination button {
+  width: 7px !important;
+  height: 7px !important;
+  min-width: 7px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(123, 41, 78, .28) !important;
+  cursor: pointer !important;
+  transition: transform 220ms ease, background 220ms ease !important;
+}
+.gallery-pagination button.is-active {
+  background: #7b294e !important;
+  transform: scale(1.45) !important;
+}
+.gallery-credit { margin-top: 8px !important; }
+@media (max-width: 600px) {
+  .gallery-carousel { width: 100% !important; padding: 0 0 18px !important; }
+  .gallery-carousel .gallery-grid { height: clamp(270px, 88vw, 420px) !important; }
+  .gallery-carousel .gallery-grid .gallery-slide {
+    width: 72% !important; height: 82% !important; border-radius: 13px !important;
+  }
+  .gallery-carousel .gallery-grid .gallery-slide.is-prev {
+    transform: translate(calc(-50% - 68%), -50%) scale(.25) !important;
+    opacity: .14 !important;
+    filter: blur(9px) grayscale(1) saturate(0) brightness(.68) !important;
+  }
+  .gallery-carousel .gallery-grid .gallery-slide.is-next {
+    transform: translate(calc(-50% + 68%), -50%) scale(.25) !important;
+    opacity: .14 !important;
+    filter: blur(9px) grayscale(1) saturate(0) brightness(.68) !important;
+  }
+  .gallery-arrow { width: 34px !important; height: 34px !important; top: 43% !important; font-size: .9rem !important; }
+  .gallery-arrow-prev { left: 5px !important; }
+  .gallery-arrow-next { right: 5px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-carousel .gallery-grid .gallery-slide, .gallery-pagination button { transition-duration: 1ms !important; }
+}
+
+
+/* FINAL OPENING SCREEN UPDATE — matching floral canopy */
+.intro-screen .intro-door img.intro-flower-top-left,
+.intro-screen .intro-door img.intro-flower-top-right {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: auto !important;
+  width: clamp(210px, 44vw, 520px) !important;
+  max-width: 520px !important;
+  height: auto !important;
+  object-fit: contain !important;
+  z-index: 4 !important;
+}
+.intro-screen .intro-door-left img.intro-flower-top-left {
+  left: 0 !important;
+  right: auto !important;
+  transform: scaleX(-1) !important;
+  transform-origin: top left !important;
+}
+.intro-screen .intro-door-right img.intro-flower-top-right {
+  right: 0 !important;
+  left: auto !important;
+  transform: none !important;
+  transform-origin: top right !important;
+}
+@media (max-width: 600px) {
+  .intro-screen .intro-door img.intro-flower-top-left,
+  .intro-screen .intro-door img.intro-flower-top-right {
+    width: clamp(170px, 62vw, 280px) !important;
+    max-width: 280px !important;
+  }
+}
+
+
+/* =========================================================
+   NOVEMBER 30 FINISHING PASS
+   - Fixed floral canopy on the opening screen (not attached to doors)
+   - Remove the letter salutation and give the note more breathing room
+   - Gentle FOREVER pulse
+   - Three offset folded-paper frame lines
+   - Soft watercolor washes behind the full invitation
+   ========================================================= */
+
+/* Opening screen: keep the floral canopy stationary while the doors open. */
+.intro-screen {
+  background-color: #f8eff8 !important;
+  background-image:
+    radial-gradient(ellipse at 18% 22%, rgba(206, 151, 211, .16), transparent 42%),
+    radial-gradient(ellipse at 82% 78%, rgba(238, 170, 220, .16), transparent 45%),
+    linear-gradient(135deg, #fbf5fb 0%, #f8eff8 52%, #fdf4fa 100%) !important;
+}
+.intro-screen .intro-door {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+.intro-screen .intro-floral-top {
+  position: absolute;
+  z-index: 4;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 1450px);
+  height: auto;
+  max-height: 31vh;
+  object-fit: contain;
+  object-position: top center;
+  pointer-events: none;
+  user-select: none;
+  transition: none;
+}
+.intro-screen.is-opening .intro-floral-top {
+  opacity: 1;
+}
+/* Remove any older flower images left inside the moving door panels. */
+.intro-screen .intro-door img.intro-flower { display: none !important; }
+
+/* Three fine, slightly offset paper outlines on the opening screen. */
+.intro-screen::before,
+.intro-screen::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 6;
+}
+.intro-screen::before {
+  inset: 9px;
+  border: 1px solid rgba(190, 112, 181, .70);
+  box-shadow:
+    0 0 0 5px rgba(255,255,255,.42),
+    0 0 0 6px rgba(190,112,181,.52),
+    4px 3px 0 9px rgba(255,255,255,.30),
+    4px 3px 0 10px rgba(190,112,181,.40);
+}
+.intro-screen::after {
+  inset: 15px 13px 13px 15px;
+  border: 1px solid rgba(190, 112, 181, .35);
+  z-index: 6;
+}
+
+/* The invitation background now has soft watercolor-like lilac washes. */
+.invitation-page {
+  background-color: #fff5fc !important;
+  background-image:
+    radial-gradient(ellipse 38% 24% at 4% 8%, rgba(190, 139, 218, .25), transparent 75%),
+    radial-gradient(ellipse 34% 28% at 96% 18%, rgba(235, 159, 218, .20), transparent 76%),
+    radial-gradient(ellipse 42% 30% at 8% 56%, rgba(202, 162, 225, .16), transparent 76%),
+    radial-gradient(ellipse 38% 28% at 92% 78%, rgba(231, 161, 220, .19), transparent 76%),
+    radial-gradient(ellipse 55% 25% at 50% 100%, rgba(194, 151, 222, .18), transparent 78%),
+    linear-gradient(135deg, #fff8fd 0%, #fceefa 48%, #fff6fc 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Three folded-paper outlines around the full invitation. */
+.invitation-page::after {
+  inset: 18px !important;
+  border: 1px solid rgba(190, 112, 181, .76) !important;
+  box-shadow:
+    0 0 0 5px rgba(255,255,255,.40),
+    0 0 0 6px rgba(190,112,181,.58),
+    4px 3px 0 9px rgba(255,255,255,.30),
+    4px 3px 0 10px rgba(190,112,181,.44),
+    -4px -3px 0 13px rgba(255,255,255,.26),
+    -4px -3px 0 14px rgba(190,112,181,.32) !important;
+}
+
+/* Remove the salutation and let the story itself fill the note card. */
+.story-letter-content {
+  padding-top: clamp(30px, 5vh, 58px) !important;
+  padding-bottom: clamp(28px, 4vh, 48px) !important;
+}
+.story-letter-content h3 { display: none !important; }
+.story-letter-content > p:not(.story-claim) {
+  font-size: clamp(1.12rem, 1.8vw, 1.48rem) !important;
+  line-height: 1.58 !important;
+  margin-top: .9em !important;
+  margin-bottom: 1.05em !important;
+}
+.story-claim {
+  margin-top: 1.05em !important;
+  margin-bottom: .85em !important;
+  line-height: 1.35 !important;
+}
+.story-claim span {
+  display: inline-block;
+  animation: foreverSoftPulse 2.4s ease-in-out infinite;
+  transform-origin: center;
+  text-shadow: 0 0 0 rgba(197, 55, 139, 0);
+}
+@keyframes foreverSoftPulse {
+  0%, 100% { transform: scale(1); text-shadow: 0 0 0 rgba(197,55,139,0); }
+  50% { transform: scale(1.055); text-shadow: 0 0 15px rgba(197,55,139,.34); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-claim span { animation: none !important; }
+  .intro-screen .intro-floral-top { transition: none !important; }
+}
+
+@media (max-width: 600px) {
+  .intro-screen .intro-floral-top {
+    width: 118%;
+    max-width: none;
+    max-height: 25vh;
+    top: 0;
+  }
+  .intro-screen::before { inset: 6px; }
+  .intro-screen::after { inset: 11px 9px 9px 11px; }
+  .invitation-page::after { inset: 10px !important; }
+  .story-letter-content > p:not(.story-claim) {
+    font-size: 1.08rem !important;
+    line-height: 1.5 !important;
+  }
+}
+
+
+/* =========================================================
+   APPROVED LAVENDER OPENING + MAIN PAGE FINISH
+   The opening artwork is split across both animated doors.
+   ========================================================= */
+.intro-screen {
+  background: #f8f1fb !important;
+}
+.intro-screen .intro-door {
+  width: 50% !important;
+  background-color: #f8f1fb !important;
+  background-image: url("../assets/img/opening-screen-design.webp") !important;
+  background-repeat: no-repeat !important;
+  background-size: 100vw 100dvh !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.intro-screen .intro-door-left {
+  left: 0 !important;
+  right: auto !important;
+  background-position: left center !important;
+  transform-origin: left center !important;
+}
+.intro-screen .intro-door-right {
+  right: 0 !important;
+  left: auto !important;
+  background-position: right center !important;
+  transform-origin: right center !important;
+}
+.intro-screen .intro-logo-button {
+  width: min(46vw, 520px) !important;
+  height: min(58vh, 560px) !important;
+  top: 47% !important;
+  z-index: 7 !important;
+  opacity: 0;
+  background: transparent !important;
+}
+.intro-screen .intro-logo-button img,
+.intro-screen .intro-tap-hint,
+.intro-screen .intro-floral-top {
+  display: none !important;
+}
+.intro-screen.is-opening .intro-logo-button {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Main page: one continuous watercolor artwork with organically blended
+   floral corners. A fixed viewport layer prevents the artwork stretching
+   across the full length of the scrolling invitation. */
+body {
+  background: #f9f2fc !important;
+}
+body::before {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  background-image: url("../assets/img/lavender-watercolor-main-background.webp") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
+}
+.invitation-page {
+  position: relative !important;
+  z-index: 1 !important;
+  isolation: isolate !important;
+  min-height: 100vh !important;
+  background: transparent !important;
+}
+.invitation-page::before,
+.invitation-page::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Fixed music control: visible after the opening screen is activated. */
+.music-toggle[hidden] { display: none !important; }
+.music-toggle {
+  position: fixed !important;
+  right: max(20px, env(safe-area-inset-right)) !important;
+  bottom: max(20px, env(safe-area-inset-bottom)) !important;
+  z-index: 11000 !important;
+  width: 54px !important;
+  height: 54px !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  border: 1px solid rgba(84, 32, 95, .32) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 248, 255, .94) !important;
+  color: #54205f !important;
+  box-shadow: 0 5px 18px rgba(67, 34, 77, .20) !important;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(8px);
+}
+.music-toggle:hover { transform: translateY(-2px); }
+.music-toggle:focus-visible {
+  outline: 2px solid #54205f !important;
+  outline-offset: 4px !important;
+}
+.music-toggle-icon {
+  font: 500 22px/1 "Karla", sans-serif !important;
+  letter-spacing: -2px;
+}
+@media (max-width: 600px) {
+  .intro-screen .intro-logo-button {
+    width: 76vw !important;
+    height: 58vh !important;
+  }
+  .music-toggle {
+    width: 48px !important;
+    height: 48px !important;
+    right: max(15px, env(safe-area-inset-right)) !important;
+    bottom: max(15px, env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* The supplied opening artwork has no decorative border; remove older frame layers. */
+.intro-screen::before,
+.intro-screen::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Mobile background handling: keep the floral watercolor in view without
+   introducing separate image tiles or hard rectangular edges. */
+@media (max-width: 600px) {
+  body::before {
+    background-position: center center !important;
+    background-size: auto 100vh !important;
+  }
+}
+
+
+/* FINAL SEPARATION: opening screen and main invitation have distinct artwork. */
+body.intro-locked::before {
+  display: none !important;
+  background-image: none !important;
+}
+body:not(.intro-locked)::before {
+  display: block !important;
+  background-image: url("../assets/img/lavender-watercolor-main-background.webp") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+}
+.intro-screen {
+  z-index: 10000 !important;
+}
+
+
+/* FINAL REQUESTED TWEAKS ONLY
+   1) Increase the main-page KD logo by 50%.
+   2) Make the existing floating leaves brighter with a soft lavender glow.
+*/
+.hero .monogram {
+  width: 24.75rem !important;
+  height: 24.75rem !important;
+}
+.hero .monogram-image {
+  width: 24.75rem !important;
+  height: 24.75rem !important;
+}
+.leaf {
+  background: linear-gradient(135deg, #f6e6ff 0%, #d6a2f0 48%, #9b5fc1 100%) !important;
+  box-shadow:
+    0 0 7px rgba(221, 174, 255, .82),
+    0 0 15px rgba(174, 111, 220, .58),
+    0 0 23px rgba(174, 111, 220, .28) !important;
+}
+@keyframes leafDrift1 {
+  0%,100% { opacity:0; transform:translate(0,0) rotate(25deg); }
+  15% { opacity:.62; }
+  50% { opacity:.48; transform:translate(45px,75px) rotate(105deg); }
+  85% { opacity:.20; }
+}
+@keyframes leafDrift2 {
+  0%,100% { opacity:0; transform:translate(0,0) rotate(-20deg); }
+  18% { opacity:.58; }
+  55% { opacity:.44; transform:translate(-55px,95px) rotate(-110deg); }
+  88% { opacity:0; }
+}
+@keyframes leafDrift3 {
+  0%,100% { opacity:0; transform:translate(0,0) rotate(40deg); }
+  20% { opacity:.60; }
+  55% { opacity:.46; transform:translate(60px,-65px) rotate(140deg); }
+  90% { opacity:0; }
+}
+@keyframes leafDrift4 {
+  0%,100% { opacity:0; transform:translate(0,0) rotate(-35deg); }
+  18% { opacity:.56; }
+  55% { opacity:.42; transform:translate(-70px,-80px) rotate(-125deg); }
+  90% { opacity:0; }
+}
+@keyframes leafDrift5 {
+  0%,100% { opacity:0; transform:translate(0,0) rotate(15deg); }
+  20% { opacity:.54; }
+  55% { opacity:.40; transform:translate(-30px,100px) rotate(90deg); }
+  90% { opacity:0; }
+}
+@media (max-width: 600px) {
+  .hero .monogram {
+    width: 19.5rem !important;
+    height: 19.5rem !important;
+  }
+  .hero .monogram-image {
+    width: 19.5rem !important;
+    height: 19.5rem !important;
+  }
+}
+
+
+/* Restore a gentle pulse to the KD monogram on the opening artwork.
+   The overlay is a precisely aligned crop of the same approved artwork,
+   so no second logo asset or visual redesign is introduced. */
+.intro-screen .intro-logo-button {
+  width: 28vw !important;
+  height: 38vh !important;
+  top: 40% !important;
+  left: 50% !important;
+  opacity: 1 !important;
+  transform: translate(-50%, -50%) !important;
+  background-image: url("../assets/img/opening-screen-design.webp") !important;
+  background-repeat: no-repeat !important;
+  background-size: 100vw 100dvh !important;
+  background-position: center 34% !important;
+  animation: openingMonogramPulse 3.2s ease-in-out infinite !important;
+}
+.intro-screen .intro-logo-button img {
+  display: none !important;
+}
+@keyframes openingMonogramPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.045); }
+}
+.intro-screen.is-opening .intro-logo-button {
+  opacity: 0 !important;
+  animation: none !important;
+  pointer-events: none !important;
+}
+@media (max-width: 600px) {
+  .intro-screen .intro-logo-button {
+    width: 48vw !important;
+    height: 38vh !important;
+    top: 40% !important;
+    background-size: 100vw 100dvh !important;
+    background-position: center 34% !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen .intro-logo-button { animation: none !important; }
+}
+
+
+/* DEFINITIVE OPENING LOGO PULSE FIX
+   Keep the approved floral artwork static; animate the separate transparent KD logo. */
+.intro-screen .intro-door {
+  background-image: url("../assets/img/opening-screen-background-clean.webp") !important;
+}
+.intro-screen .intro-logo-button {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+  opacity: 1 !important;
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  animation: none !important;
+  z-index: 8 !important;
+}
+.intro-screen .intro-logo-button img {
+  display: block !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 47% !important;
+  width: min(44vw, 760px) !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center center;
+  filter: brightness(0) saturate(100%) invert(11%) sepia(52%) saturate(2790%) hue-rotate(257deg) brightness(78%) contrast(105%) !important;
+  animation: openingKDLogoPulse 3.2s ease-in-out infinite !important;
+  pointer-events: none !important;
+}
+@keyframes openingKDLogoPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.055); }
+}
+.intro-screen.is-opening .intro-logo-button {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.intro-screen.is-opening .intro-logo-button img {
+  animation: none !important;
+}
+@media (max-width: 600px) {
+  .intro-screen .intro-logo-button img {
+    width: min(82vw, 430px) !important;
+    top: 47% !important;
+  }
+}
+/* The opening monogram pulse is intentionally retained as requested. */
+
+
+/* STORY CARD FINISH: deep plum face + gently pulsing heart.
+   The existing Tap to read pulse is intentionally preserved. */
+.story-card-front {
+  background: linear-gradient(135deg, #65304f 0%, #542044 58%, #402039 100%) !important;
+}
+.story-card-heart {
+  display: inline-block;
+  transform-origin: center;
+  animation: storyHeartPulse 1.8s ease-in-out infinite !important;
+}
+@keyframes storyHeartPulse {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.16); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+  60% { transform: scale(1); }
+}
+
+
+/* Synchronised story-card heartbeat: heart and Tap to read pulse together. */
+.story-card-heart,
+.story-card-prompt {
+  animation: storySynchronizedPulse 1.8s ease-in-out infinite !important;
+  animation-delay: 0s !important;
+  transform-origin: center center !important;
+}
+@keyframes storySynchronizedPulse {
+  0%, 100% { opacity: .82; transform: scale(1); }
+  15% { opacity: 1; transform: scale(1.13); }
+  30% { opacity: .88; transform: scale(1); }
+  45% { opacity: 1; transform: scale(1.10); }
+  60% { opacity: .88; transform: scale(1); }
+}
+
+
+/* Schedule refinement requested: remove ceremony label and dress code;
+   venue and address share one consistent size, below the event time. */
+.event-venue,
+.event-address {
+  font-family: var(--font-sans) !important;
+  font-size: clamp(1.05rem, 2vw, 1.3rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0.035em !important;
+  text-transform: none !important;
+  margin: 0 auto 0.2rem !important;
+  color: var(--wedding-plum) !important;
+}
+.event-address {
+  margin-bottom: 1.6rem !important;
+}
+
+
+/* MOBILE-ONLY PORTRAIT ARTWORK
+   Desktop backgrounds and layout remain unchanged. */
+@media (max-width: 600px) {
+  .intro-screen .intro-door {
+    background-image: url("../assets/img/opening-screen-mobile.webp") !important;
+    background-size: 100vw 100dvh !important;
+    background-repeat: no-repeat !important;
+  }
+  .intro-screen .intro-door-left {
+    background-position: left center !important;
+  }
+  .intro-screen .intro-door-right {
+    background-position: right center !important;
+  }
+  /* The KD monogram stays as its own animated transparent image. */
+  .intro-screen .intro-logo-button img {
+    width: min(72vw, 430px) !important;
+    top: 48% !important;
+  }
+  /* Reintroduce the opening instruction as live text on the portrait layout. */
+  .intro-screen .intro-tap-hint {
+    display: block !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 76% !important;
+    width: max-content !important;
+    transform: translateX(-50%) !important;
+    z-index: 9 !important;
+    margin: 0 !important;
+    color: #542044 !important;
+    font-family: var(--font-display, Georgia, serif) !important;
+    font-size: clamp(0.85rem, 3.2vw, 1.05rem) !important;
+    font-weight: 500 !important;
+    letter-spacing: .28em !important;
+    text-align: center !important;
+    text-shadow: 0 1px 8px rgba(255,255,255,.75) !important;
+    animation: none !important;
+  }
+  body:not(.intro-locked)::before {
+    background-image: url("../assets/img/lavender-watercolor-main-mobile.webp") !important;
+    background-position: center center !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+  }
+}
+
+
+/* Venue address: four intentional lines, all at one consistent size. */
+.event-location-lines {
+  margin: 0 auto 1.6rem !important;
+  text-align: center !important;
+  color: var(--wedding-plum) !important;
+  font-family: var(--font-sans) !important;
+  font-size: clamp(1.05rem, 2vw, 1.3rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0.035em !important;
+}
+.event-location-lines p {
+  margin: 0 !important;
+  padding: 0 !important;
+  font: inherit !important;
+  color: inherit !important;
+}
+
+
+/* iOS Safari: keep the mobile layout and fixed watercolor layer stable
+   while the browser's address/navigation bars expand and collapse.
+   This is deliberately mobile-only; no content dimensions or desktop rules change. */
+@media (max-width: 600px) {
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  .invitation-page {
+    min-height: 100svh !important;
+    background-attachment: scroll !important;
+  }
+
+  .hero {
+    min-height: 100svh !important;
+  }
+
+  body::before,
+  body:not(.intro-locked)::before {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: 0 !important;
+    height: 100svh !important;
+    min-height: 100svh !important;
+    background-position: center top !important;
+    background-size: auto 100svh !important;
+    background-attachment: scroll !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
+
+
+/* MOBILE SCROLL-VIEWPORT STABILITY FIX
+   Keep viewport-sized visual layers on the large viewport so browser
+   toolbar collapse/expand does not continuously rescale the artwork. */
+@media (max-width: 600px) {
+  .invitation-page,
+  .hero {
+    min-height: 100vh !important;   /* fallback */
+    min-height: 100lvh !important;  /* stable mobile layout viewport */
+  }
+
+  body::before,
+  body:not(.intro-locked)::before {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;       /* fallback */
+    height: 100lvh !important;
+    min-height: 100lvh !important;
+    background-position: center top !important;
+    background-size: auto 100vh !important;  /* fallback */
+    background-size: auto 100lvh !important;
+    background-repeat: no-repeat !important;
+    background-attachment: scroll !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .ambient-particles,
+  .floating-leaves,
+  .light-sweep {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: 0 !important;
+    height: 100vh !important;       /* fallback */
+    height: 100lvh !important;
+  }
+}
+/* =========================================================
+   APPROVED IVORY + CHAMPAGNE BOTANICAL THEME
+   Palette-only update. Existing structure, animations, cards,
+   gallery, music control and mobile scroll behaviour are retained.
+   ========================================================= */
+:root {
+  --theme-ivory: #faf8f2;
+  --theme-gold: #927747;
+  --theme-gold-deep: #80683f;
+  --theme-gold-line: rgba(174, 146, 94, .68);
+  --theme-plum: #542044;
+}
+
+/* Replace the lavender watercolor layer with a warm ivory paper base. */
+body,
+.invitation-page {
+  background-color: var(--theme-ivory) !important;
+  background-image: none !important;
+  color: var(--theme-gold-deep) !important;
+}
+body::before,
+body:not(.intro-locked)::before {
+  background-color: var(--theme-ivory) !important;
+  background-image: none !important;
+  opacity: 1 !important;
+}
+
+/* Fine champagne botanical line-art at the viewport edges.
+   Fixed overlay avoids stretching on long pages and remains stable in Chrome mobile. */
+body::after {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  background-image: url("../assets/img/champagne-botanical-corners.svg") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: 100% 100% !important;
+  opacity: .78 !important;
+}
+
+/* Remove the scattered lavender particles; the edge botanicals replace them. */
+.ambient-particles,
+.floating-leaves,
+.light-sweep {
+  display: none !important;
+}
+
+/* Main-page typography: readable muted champagne, not pale yellow. */
+.hero h1,
+.hero .name-line,
+.hero .amp,
+.hero-date,
+.date-ornament,
+.date-ornament .ornament-star,
+.date-ornament .ornament-line,
+.script-title,
+.countdown .cd-num,
+.countdown .cd-label,
+.event-time,
+.event-location-lines,
+.event-location-lines p,
+.gallery-credit,
+.quote p,
+.footer-names,
+.footer-date,
+.footer-demo,
+.scroll-hint span {
+  color: var(--theme-gold-deep) !important;
+}
+.date-ornament .ornament-line,
+.scroll-hint span {
+  background-color: var(--theme-gold-line) !important;
+}
+.footer {
+  border-color: var(--theme-gold-line) !important;
+}
+.btn-location {
+  color: var(--theme-gold-deep) !important;
+  border-color: var(--theme-gold) !important;
+  background: transparent !important;
+}
+.btn-location:hover,
+.btn-location:focus-visible {
+  color: var(--theme-ivory) !important;
+  background: var(--theme-gold-deep) !important;
+}
+.gallery-pagination button { background: rgba(146, 119, 71, .28) !important; }
+.gallery-pagination button.is-active { background: var(--theme-gold) !important; }
+
+/* Preserve the approved plum story card and its white lettering exactly. */
+.story-card-front {
+  background: linear-gradient(135deg, #65304f 0%, #542044 58%, #402039 100%) !important;
+}
+.story-card-front,
+.story-card-front * {
+  color: #fff !important;
+}
+.story-card-back {
+  color: inherit;
+}
+
+/* Opening page: ivory field, existing purple canopy, original plum KD logo.
+   Only the artwork background and TAP TO OPEN treatment are recoloured. */
+.intro-screen {
+  background: var(--theme-ivory) !important;
+  background-color: var(--theme-ivory) !important;
+}
+.intro-screen .intro-door {
+  background-color: var(--theme-ivory) !important;
+  background-image: url("../assets/img/opening-screen-background-clean-ivory.webp") !important;
+}
+.intro-screen .intro-tap-hint {
+  color: var(--theme-gold-deep) !important;
+  text-shadow: 0 1px 8px rgba(255,255,255,.82) !important;
+}
+
+@media (max-width: 600px) {
+  body::after {
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    opacity: .66 !important;
+  }
+  .intro-screen .intro-door {
+    background-color: var(--theme-ivory) !important;
+    background-image: url("../assets/img/opening-screen-mobile-ivory.webp") !important;
+    background-size: 100vw 100dvh !important;
+    background-repeat: no-repeat !important;
+  }
+  .intro-screen .intro-tap-hint {
+    color: var(--theme-gold-deep) !important;
+  }
+  /* Keep the floating music control visually distinct and unchanged in position. */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after { opacity: .66 !important; }
+}
+
+
+/* FINAL APPROVED SCHEDULE + MOBILE DECORATION REFINEMENTS */
+.schedule-second-title {
+  margin-top: 2.4rem !important;
+}
+
+/* Address deliberately uses the same typography as the date/time lines. */
+.event-location-lines {
+  margin: 1.4rem auto 1.6rem !important;
+  text-align: center !important;
+  color: var(--theme-gold-deep) !important;
+  font-family: var(--font-serif) !important;
+  font-size: clamp(2.2rem, 5vw, 3rem) !important;
+  font-weight: 300 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: none !important;
+}
+.event-location-lines p {
+  margin: 0 !important;
+  padding: 0 !important;
+  font: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+}
+
+/* Story-card face now blends with the ivory page background. */
+.story-card-front {
+  background: rgba(250, 248, 242, .96) !important;
+  border: 1px solid var(--theme-gold-line) !important;
+  box-shadow: 0 12px 34px rgba(112, 91, 57, .10) !important;
+}
+.story-card-front,
+.story-card-front * {
+  color: var(--theme-gold-deep) !important;
+}
+
+/* Restore the floating leaves: subtle champagne leaves drifting over the page. */
+.floating-leaves {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+.floating-leaves .leaf {
+  display: block !important;
+  background: linear-gradient(135deg, #d9c18a 0%, #b99b5e 100%) !important;
+  box-shadow: 0 1px 8px rgba(166, 137, 78, .22) !important;
+  filter: drop-shadow(0 1px 2px rgba(166, 137, 78, .16)) !important;
+}
+@keyframes leafDrift1 {
+  0%,100% { opacity:.12; transform:translate(0,0) rotate(25deg); }
+  15% { opacity:.42; }
+  50% { opacity:.30; transform:translate(45px,75px) rotate(105deg); }
+  85% { opacity:.20; }
+}
+@keyframes leafDrift2 {
+  0%,100% { opacity:.10; transform:translate(0,0) rotate(-20deg); }
+  18% { opacity:.38; }
+  55% { opacity:.27; transform:translate(-55px,95px) rotate(-110deg); }
+  88% { opacity:.14; }
+}
+@keyframes leafDrift3 {
+  0%,100% { opacity:.11; transform:translate(0,0) rotate(40deg); }
+  20% { opacity:.40; }
+  55% { opacity:.28; transform:translate(60px,-65px) rotate(140deg); }
+  90% { opacity:.16; }
+}
+@keyframes leafDrift4 {
+  0%,100% { opacity:.10; transform:translate(0,0) rotate(-35deg); }
+  18% { opacity:.36; }
+  55% { opacity:.25; transform:translate(-70px,-80px) rotate(-125deg); }
+  90% { opacity:.14; }
+}
+@keyframes leafDrift5 {
+  0%,100% { opacity:.10; transform:translate(0,0) rotate(15deg); }
+  20% { opacity:.34; }
+  55% { opacity:.24; transform:translate(-30px,100px) rotate(90deg); }
+  90% { opacity:.13; }
+}
+
+@media (max-width: 600px) {
+  .event-location-lines {
+    font-size: clamp(1.45rem, 5.4vw, 2rem) !important;
+    line-height: 1.38 !important;
+    letter-spacing: .075em !important;
+  }
+  .event-time {
+    font-size: clamp(1.45rem, 5.4vw, 2rem) !important;
+    line-height: 1.4 !important;
+  }
+  .schedule-second-title { margin-top: 2rem !important; }
+}
+
+/* Match the requested invitation reference: soft ivory marble-paper backdrop. */
+body:not(.intro-locked)::before {
+  background-image: url("../assets/img/ivory-marble-page-background.webp") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+@media (max-width: 600px) {
+  body:not(.intro-locked)::before {
+    background-image: url("../assets/img/ivory-marble-page-background.webp") !important;
+    background-position: center center !important;
+    background-size: cover !important;
+  }
+}
+
+
+/* FINAL CORRECTION — restore original schedule scale and actually show marble */
+@media (max-width: 600px) {
+  /* Keep the date/time at the site's original .event-time size. */
+  .event-time {
+    font-size: clamp(2.2rem, 5vw, 3rem) !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.12em !important;
+  }
+  /* Restore the address to the earlier, smaller venue-text size. */
+  .event-location-lines {
+    font-size: clamp(1.05rem, 2vw, 1.3rem) !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0.035em !important;
+  }
+}
+
+/* The earlier stylesheet hid body::before, which prevented the marble
+   image from appearing. Re-enable it and keep the page transparent. */
+html {
+  background: #f8f6f1 !important;
+}
+body:not(.intro-locked) {
+  background: #f8f6f1 !important;
+  background-image: none !important;
+}
+body:not(.intro-locked)::before {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  background-image: url("../assets/img/ivory-marble-page-background.webp") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+.invitation-page {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+@media (max-width: 600px) {
+  body:not(.intro-locked)::before {
+    height: 100lvh !important;
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+}
+
+/* FINAL MOBILE-FIRST REFERENCE MATCH — marble paper + flowing botanical frame */
+body:not(.intro-locked) {
+  background: #f8f5ef !important;
+  background-image: none !important;
+}
+body:not(.intro-locked)::before {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  background-image: url("../assets/img/ivory-botanical-marble-background.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  /* Preserve the artwork's intended edge framing; avoid cover-cropping. */
+  background-size: 100% 100% !important;
+}
+/* The new background artwork already contains the botanical branches. */
+body:not(.intro-locked)::after {
+  content: none !important;
+  display: none !important;
+}
+.invitation-page {
+  position: relative !important;
+  z-index: 2 !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+.floating-leaves {
+  display: block !important;
+  z-index: 1 !important;
+}
+.music-toggle { z-index: 20 !important; }
+
+/* Bring the two schedule headings and all supporting copy back to a refined scale. */
+.schedule .script-title {
+  font-size: clamp(1.8rem, 4.4vw, 2.35rem) !important;
+  line-height: 1.15 !important;
+  margin-bottom: 1.15rem !important;
+}
+.schedule .schedule-second-title {
+  margin-top: 1.8rem !important;
+}
+.schedule .event-time,
+.schedule .event-location-lines,
+.schedule .event-location-lines p {
+  font-family: var(--font-serif) !important;
+  font-size: clamp(1.15rem, 3vw, 1.45rem) !important;
+  font-weight: 300 !important;
+  line-height: 1.55 !important;
+  letter-spacing: .055em !important;
+}
+.schedule .event-time {
+  margin: 0 0 .35rem !important;
+}
+.schedule .event-location-lines {
+  margin: 1.25rem auto 1.35rem !important;
+}
+.schedule .event-location-lines p {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media (max-width: 600px) {
+  body:not(.intro-locked)::before {
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+  }
+  .schedule .script-title {
+    font-size: 1.75rem !important;
+    margin-bottom: .9rem !important;
+  }
+  .schedule .schedule-second-title { margin-top: 1.45rem !important; }
+  .schedule .event-time,
+  .schedule .event-location-lines,
+  .schedule .event-location-lines p {
+    font-size: 1.12rem !important;
+    line-height: 1.55 !important;
+    letter-spacing: .045em !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body:not(.intro-locked)::before {
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+  }
+}
+
+/* OPENING SCREEN BACKGROUND UPDATE ONLY
+   Keep the existing KD monogram, TAP TO OPEN prompt, and hinged-door opening.
+   Replace only the artwork behind the doors with the ivory-and-gold floral paper. */
+.intro-screen {
+  background: #f8f4eb !important;
+}
+.intro-screen .intro-door {
+  background-color: #f8f4eb !important;
+  background-image: url("../assets/img/opening-screen-ivory-gold-floral.webp") !important;
+  background-repeat: no-repeat !important;
+  background-size: 100vw 100dvh !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.intro-screen .intro-door-left {
+  background-position: left center !important;
+}
+.intro-screen .intro-door-right {
+  background-position: right center !important;
+}
+.intro-screen .intro-logo-button {
+  width: clamp(145px, 22vw, 230px) !important;
+  height: clamp(145px, 22vw, 230px) !important;
+  top: 43% !important;
+  left: 50% !important;
+  opacity: 1 !important;
+  transform: translate(-50%, -50%) !important;
+  background: transparent !important;
+  background-image: none !important;
+  animation: openingMonogramPulse 3.2s ease-in-out infinite !important;
+  z-index: 7 !important;
+}
+.intro-screen .intro-logo-button img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+.intro-screen .intro-tap-hint {
+  display: block !important;
+  top: calc(43% + clamp(72px, 11vw, 116px) + 22px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  color: #8b7041 !important;
+  font-family: "Julius Sans One", sans-serif !important;
+  font-size: .78rem !important;
+  letter-spacing: .22em !important;
+  opacity: 1 !important;
+  z-index: 7 !important;
+}
+.intro-screen.is-opening .intro-logo-button {
+  opacity: 0 !important;
+  animation: none !important;
+  pointer-events: none !important;
+}
+.intro-screen.is-opening .intro-tap-hint {
+  opacity: 0 !important;
+}
+@media (max-width: 600px) {
+  .intro-screen .intro-logo-button {
+    width: clamp(128px, 37vw, 176px) !important;
+    height: clamp(128px, 37vw, 176px) !important;
+    top: 42% !important;
+  }
+  .intro-screen .intro-tap-hint {
+    top: calc(42% + clamp(64px, 18.5vw, 88px) + 20px) !important;
+    font-size: .68rem !important;
+    letter-spacing: .17em !important;
+  }
+}
+
+
+/* FINAL TWEAK — double the opening KD monogram size only.
+   Keep the existing background, door animation and all other visuals unchanged. */
+.intro-screen .intro-logo-button {
+  width: clamp(290px, 44vw, 460px) !important;
+  height: clamp(290px, 44vw, 460px) !important;
+}
+.intro-screen .intro-tap-hint {
+  top: calc(43% + clamp(144px, 22vw, 232px) + 22px) !important;
+}
+@media (max-width: 600px) {
+  .intro-screen .intro-logo-button {
+    width: clamp(256px, 74vw, 352px) !important;
+    height: clamp(256px, 74vw, 352px) !important;
+  }
+  .intro-screen .intro-tap-hint {
+    top: calc(42% + clamp(128px, 37vw, 176px) + 20px) !important;
+  }
+}
+
+
+/* RESTORE THE ORIGINAL MAIN-PAGE EDGE FLOWERS.
+   These are the two original corner PNGs; fixed so they remain visible while scrolling. */
+body:not(.intro-locked)::after {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background-image:
+    url("../assets/img/hero-botanical-br.png"),
+    url("../assets/img/hero-botanical-tl.png") !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: right bottom, left top !important;
+  background-size: clamp(230px, 39vw, 560px) auto, clamp(230px, 39vw, 560px) auto !important;
+  opacity: .95 !important;
+}
+@media (max-width: 600px) {
+  body:not(.intro-locked)::after {
+    background-size: 58vw auto, 58vw auto !important;
+    opacity: .95 !important;
+  }
+}
+
+
+/* FINAL FIX — remove only the unwanted main-page monogram and vertical seams.
+   Keep the opening KD mark, botanical artwork, leaves, and all other styling. */
+.invitation-page .hero .monogram {
+  display: none !important;
+}
+.intro-door-left,
+.intro-door-right {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.intro-screen::after {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* REQUESTED MOBILE COVER UPDATE — invitation wording + softly glowing leaves.
+   Existing names, centered position, date, corner botanicals and layout remain unchanged. */
+.hero .hero-invitation {
+  display:block !important; width:min(88%,620px) !important; margin:0 auto 1.05rem !important;
+  padding:0 !important; color:#77664a !important; font-family:inherit !important;
+  font-size:clamp(.82rem,2.4vw,1.02rem) !important; font-weight:500 !important;
+  line-height:1.85 !important; letter-spacing:.19em !important; text-align:center !important;
+  text-transform:uppercase !important; position:relative !important; z-index:4 !important;
+}
+.floating-leaves .leaf {
+  box-shadow:0 0 5px rgba(221,190,112,.48),0 0 12px rgba(221,190,112,.36),0 0 20px rgba(221,190,112,.18) !important;
+  filter:drop-shadow(0 0 3px rgba(238,214,155,.58)) drop-shadow(0 0 8px rgba(221,190,112,.34)) !important;
+}
+@media (max-width:600px) {
+  .hero .hero-invitation { width:88% !important; margin-bottom:.9rem !important; font-size:clamp(.78rem,3.05vw,.96rem) !important; line-height:1.75 !important; letter-spacing:.14em !important; }
+  .floating-leaves .leaf {
+    box-shadow:0 0 6px rgba(221,190,112,.52),0 0 14px rgba(221,190,112,.38),0 0 22px rgba(221,190,112,.20) !important;
+    filter:drop-shadow(0 0 3px rgba(238,214,155,.62)) drop-shadow(0 0 9px rgba(221,190,112,.38)) !important;
+  }
+}
+
+
+/* MOBILE LAYOUT CORRECTION — keep the invitation wording in its own
+   anchored area above the names. It no longer participates in the flex
+   spacing calculation, so it cannot overlap the names at different heights. */
+@media (max-width:600px) {
+  .hero {
+    position:relative !important;
+  }
+  .hero .hero-invitation {
+    position:absolute !important;
+    top:20% !important;
+    left:50% !important;
+    transform:translateX(-50%) !important;
+    width:88% !important;
+    margin:0 !important;
+    z-index:4 !important;
+  }
+}
+
+
+/* Two-panel wedding schedule */
+.schedule .event {
+  width: min(100%, 66rem);
+  max-width: 66rem;
+}
+.schedule-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin: 0 auto 2.6rem;
+}
+.schedule-card {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.35rem, 3vw, 2.2rem) clamp(1rem, 2.5vw, 2rem);
+  border: 1.5px solid rgba(166, 132, 62, .62);
+  border-radius: 24px 10px 24px 10px;
+  background: rgba(255, 253, 247, .42);
+  box-shadow: inset 0 0 0 4px rgba(166, 132, 62, .075);
+  text-align: center;
+}
+.schedule-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(166, 132, 62, .2);
+  border-radius: 18px 6px 18px 6px;
+  pointer-events: none;
+}
+.schedule-icon {
+  width: 2rem;
+  height: 2rem;
+  margin: 0 auto .45rem;
+  color: #98783b;
+}
+.schedule-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.schedule-card h2 {
+  margin: 0 0 .8rem;
+  color: var(--ink);
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: .11em;
+  line-height: 1.35;
+  text-transform: none;
+}
+.schedule-date, .schedule-day {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+  font-weight: 300;
+  letter-spacing: .035em;
+  line-height: 1.35;
+}
+.schedule-time {
+  display: block;
+  margin-top: .8rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(.9rem, 1.45vw, 1.15rem);
+  font-weight: 300;
+  letter-spacing: .015em;
+  line-height: 1.35;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1, "onum" 0;
+}
+.event-location-lines { margin-top: .5rem; }
+
+@media (max-width: 640px) {
+  .schedule .event { width: 100%; max-width: none; }
+  .schedule-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+    width: 100%;
+    margin-bottom: 1.8rem;
+  }
+  .schedule-card {
+    padding: 1rem .45rem;
+    border-radius: 18px 8px 18px 8px;
+  }
+  .schedule-card::before { inset: 5px; border-radius: 13px 5px 13px 5px; }
+  .schedule-icon { width: 1.65rem; height: 1.65rem; margin-bottom: .35rem; }
+  .schedule-card h2 {
+    font-size: clamp(1.05rem, 4vw, 1.35rem);
+    letter-spacing: .035em;
+    line-height: 1.2;
+    margin-bottom: .55rem;
+  }
+  .schedule-date, .schedule-day {
+    font-size: clamp(.85rem, 3.25vw, 1rem);
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+  .schedule-time {
+    margin-top: .55rem;
+    font-size: clamp(.72rem, 2.8vw, .9rem);
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+}
+
+
+/* =========================================================
+   FINAL REGRESSION FIX — 05 DEC 2026
+   1. The cover contains only the names, date and ornament.
+   2. The separate invitation-details page retains its original
+      centered typography and spacing.
+   3. The opening monogram remains gold and has no K/D divider.
+   ========================================================= */
+
+/* Cover: centre the complete names + date + ornament group. */
+.hero {
+  min-height: 100svh !important;
+  min-height: 100dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: clamp(.55rem, 1.8vh, 1.15rem) !important;
+  padding: max(1.25rem, env(safe-area-inset-top)) 1rem
+           max(1.25rem, env(safe-area-inset-bottom)) !important;
+}
+.hero .hero-invitation { display: none !important; }
+.hero .monogram { display: none !important; }
+.hero h1 {
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+}
+.hero .hero-date {
+  margin: .15rem 0 0 !important;
+}
+.hero .date-ornament {
+  margin: .35rem auto 0 !important;
+}
+@media (max-width: 600px) {
+  .hero {
+    min-height: 100svh !important;
+    min-height: 100dvh !important;
+    gap: clamp(.5rem, 1.5vh, .9rem) !important;
+    padding: max(1rem, env(safe-area-inset-top)) 1rem
+             max(1rem, env(safe-area-inset-bottom)) !important;
+  }
+  .hero h1, .hero-names h1 {
+    font-size: clamp(3.7rem, 11.5vw, 4.35rem) !important;
+    line-height: .92 !important;
+  }
+  .hero h1 .amp { font-size: 40px !important; }
+  .hero .hero-date { margin-top: .1rem !important; }
+  .hero .date-ornament { margin-top: .25rem !important; }
+}
+
+/* Opening screen: never recolour the supplied gold artwork. */
+.intro-screen .intro-logo-button img {
+  filter: none !important;
+}
+/* No visible door seam or frame line. */
+.intro-screen .intro-door-left,
+.intro-screen .intro-door-right {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.intro-screen::before,
+.intro-screen::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Invitation details: restore the previous centred typography. */
+/* Wedding invitation wording between the names and countdown */
+.invitation-message {
+  width: min(92%, 900px) !important;
+  margin: clamp(1.4rem, 3.5vw, 2.8rem) auto clamp(1.8rem, 4vw, 3.2rem) !important;
+  padding: 0 1rem !important;
+  text-align: center !important;
+  color: #806d4a !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: clamp(.92rem, 1.45vw, 1.12rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  letter-spacing: .025em !important;
+  position: relative !important;
+  z-index: 4 !important;
+}
+.invitation-message p { margin: 0 !important; }
+.invitation-message .invitation-opening { margin-bottom: .55rem !important; }
+.invitation-message .invitation-request { margin-bottom: .75rem !important; }
+.invitation-message .invitation-name {
+  color: #806d4a !important;
+  font-family: "Darleston", "Bodoni 72", "Brush Script MT", cursive !important;
+  font-size: clamp(1.45rem, 2.8vw, 2rem) !important;
+  line-height: 1.3 !important;
+  margin-top: .1rem !important;
+}
+.invitation-message .invitation-family {
+  font-size: clamp(.78rem, 1.15vw, .94rem) !important;
+  line-height: 1.5 !important;
+}
+.invitation-message .invitation-with {
+  margin: .55rem 0 !important;
+  font-size: .92em !important;
+}
+@media (max-width: 600px) {
+  .invitation-message {
+    width: 94% !important;
+    margin-top: 1rem !important;
+    margin-bottom: 1.6rem !important;
+    padding: 0 .35rem !important;
+    font-size: .9rem !important;
+    line-height: 1.55 !important;
+  }
+  .invitation-message .invitation-name { font-size: 1.55rem !important; }
+  .invitation-message .invitation-family { font-size: .73rem !important; }
+}
+
+
+.invitation-message {
+  width: min(92%, 900px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+.invitation-message p {
+  width: 100% !important;
+  text-align: center !important;
+}
+@media (max-width: 600px) {
+  .invitation-message {
+    width: min(94%, 560px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: .35rem !important;
+    padding-right: .35rem !important;
+    text-align: center !important;
+  }
+  .invitation-message p {
+    text-align: center !important;
+  }
+}
+
+
+/* =========================================================
+   INVITATION PAGE REFINEMENT — based on wedding-main (5)
+   Keep the invitation as its own centred mobile viewport.
+   The Our Story section begins below it and appears on scroll.
+   ========================================================= */
+
+.invitation-message {
+  box-sizing: border-box !important;
+  width: min(94%, 900px) !important;
+  min-height: 100svh !important;
+  min-height: 100dvh !important;
+  margin: 0 auto !important;
+  padding: clamp(2rem, 5vh, 3.5rem) 1rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 0 !important;
+}
+
+.invitation-message p {
+  width: 100% !important;
+  margin-top: 0 !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  text-align: center !important;
+}
+
+.invitation-message .invitation-opening {
+  margin-bottom: .55rem !important;
+}
+
+.invitation-message .invitation-request {
+  margin-bottom: .85rem !important;
+  line-height: 1.55 !important;
+}
+
+.invitation-message .invitation-name {
+  margin-top: .1rem !important;
+  font-size: clamp(1.8rem, 3.2vw, 2.25rem) !important;
+  line-height: 1.2 !important;
+}
+
+.invitation-message .invitation-family {
+  margin-bottom: .1rem !important;
+  font-size: clamp(.8rem, 1.2vw, .96rem) !important;
+  line-height: 1.45 !important;
+}
+
+.invitation-message .invitation-with {
+  margin: .5rem 0 !important;
+  font-size: .92em !important;
+  line-height: 1.35 !important;
+}
+
+/* Keep Our Story in the following scroll section, not in the
+   invitation's first viewport. No visual changes to its card. */
+.story {
+  position: relative !important;
+  margin-top: 0 !important;
+  scroll-margin-top: 1rem !important;
+}
+
+@media (max-width: 600px) {
+  .invitation-message {
+    width: min(94%, 560px) !important;
+    min-height: 100svh !important;
+    min-height: 100dvh !important;
+    padding: max(1.5rem, env(safe-area-inset-top))
+             .35rem
+             max(1.5rem, env(safe-area-inset-bottom)) !important;
+  }
+
+  .invitation-message .invitation-opening {
+    margin-bottom: .55rem !important;
+  }
+
+  .invitation-message .invitation-request {
+    margin-bottom: .8rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .invitation-message .invitation-name {
+    font-size: clamp(1.7rem, 5.1vw, 1.95rem) !important;
+    line-height: 1.18 !important;
+  }
+
+  .invitation-message .invitation-family {
+    font-size: clamp(.76rem, 3.25vw, .84rem) !important;
+    line-height: 1.42 !important;
+  }
+
+  .invitation-message .invitation-with {
+    margin: .48rem 0 !important;
+  }
+
+  .story {
+    padding: 3rem 18px !important;
+  }
+}
+
+
+/* FINAL TYPOGRAPHY CORRECTION — invitation details only.
+   Preserve the current centred viewport and all other page styling. */
+.invitation-message .invitation-opening,
+.invitation-message .invitation-request,
+.invitation-message .invitation-with {
+  color: #806d4a !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(.98rem, 1.65vw, 1.12rem) !important;
+  font-weight: 400 !important;
+  letter-spacing: .19em !important;
+  line-height: 1.75 !important;
+  text-transform: uppercase !important;
+}
+
+.invitation-message .invitation-opening {
+  margin-bottom: .55rem !important;
+}
+
+.invitation-message .invitation-request {
+  margin-bottom: .85rem !important;
+}
+
+.invitation-message .invitation-with {
+  margin: .48rem 0 !important;
+}
+
+.invitation-message .invitation-name {
+  font-family: "Darleston", "Bodoni 72", "Brush Script MT", cursive !important;
+  font-size: clamp(2.05rem, 3.8vw, 2.45rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.18 !important;
+  margin-top: .12rem !important;
+}
+
+@media (max-width: 600px) {
+  .invitation-message {
+    padding-top: max(1rem, env(safe-area-inset-top)) !important;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+  }
+
+  .invitation-message .invitation-opening,
+  .invitation-message .invitation-request,
+  .invitation-message .invitation-with {
+    font-size: clamp(.88rem, 3.35vw, 1.02rem) !important;
+    letter-spacing: .16em !important;
+    line-height: 1.7 !important;
+  }
+
+  .invitation-message .invitation-name {
+    font-size: clamp(2.05rem, 6vw, 2.3rem) !important;
+    line-height: 1.16 !important;
+  }
+
+  .invitation-message .invitation-family {
+    font-size: clamp(.76rem, 3.25vw, .84rem) !important;
+    line-height: 1.42 !important;
+  }
+}
+
+/* FINAL MOBILE PARENT-LINE FIT — keep both family details identical
+   and on one line without changing the names or invitation spacing. */
+@media (max-width: 600px) {
+  .invitation-message .invitation-family {
+    font-size: clamp(.64rem, 2.75vw, .72rem) !important;
+    line-height: 1.35 !important;
+    letter-spacing: .01em !important;
+    white-space: nowrap !important;
+  }
+}
+
+
+/* DECEMBER 5 STORY NOTE COPY + EVEN SPACING — preserve all other sections. */
+.story-card-back {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.story-letter-content {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-evenly !important;
+  align-items: stretch !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  box-sizing: border-box !important;
+  padding: clamp(8px, 1.5vh, 18px) 0 !important;
+  gap: clamp(10px, 1.7vh, 18px) !important;
+}
+.story-letter-content > p:not(.story-claim) {
+  margin: 0 !important;
+  font-size: clamp(1.08rem, 1.85vw, 1.38rem) !important;
+  line-height: 1.45 !important;
+}
+.story-letter-content .story-claim {
+  margin: 0 !important;
+  line-height: 1.2 !important;
+  font-size: clamp(1.4rem, 3vw, 1.8rem) !important;
+}
+.story-letter-content .story-claim span {
+  margin-top: 0 !important;
+  font-size: clamp(1.7rem, 3.8vw, 2.15rem) !important;
+}
+.story-card-close {
+  align-self: center !important;
+  margin-top: 0 !important;
+}
+@media (max-width: 600px) {
+  .story-card-back { padding: 22px 18px !important; }
+  .story-letter-content { gap: 12px !important; padding: 6px 0 !important; }
+  .story-letter-content > p:not(.story-claim) {
+    font-size: 1.04rem !important;
+    line-height: 1.4 !important;
+  }
+  .story-letter-content .story-claim { font-size: 1.38rem !important; }
+  .story-letter-content .story-claim span { font-size: 1.72rem !important; }
+}
+
+
+/* FINAL REQUEST — stack the wedding schedule cards and make them more prominent */
+.schedule-cards {
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: min(100%, 34rem) !important;
+  gap: clamp(1.15rem, 3.5vw, 1.65rem) !important;
+  margin: 0 auto 2.6rem !important;
+}
+.schedule-card {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: clamp(1.7rem, 4vw, 2.35rem) clamp(1.25rem, 4vw, 2rem) !important;
+  border-radius: 24px 10px 24px 10px !important;
+}
+.schedule-card h2 {
+  font-size: clamp(1.55rem, 4.6vw, 2rem) !important;
+  line-height: 1.3 !important;
+  margin-bottom: .9rem !important;
+}
+.schedule-date, .schedule-day {
+  font-size: clamp(1.12rem, 3.5vw, 1.4rem) !important;
+  line-height: 1.45 !important;
+}
+.schedule-time {
+  margin-top: .85rem !important;
+  font-size: clamp(1.05rem, 3.2vw, 1.3rem) !important;
+  line-height: 1.45 !important;
+}
+
+
+/* FINAL REQUEST — targeted emphasis and venue label only. */
+.invitation-message .invitation-opening,
+.invitation-message .invitation-request {
+  font-weight: 700 !important;
+}
+
+.schedule-card h2 {
+  font-weight: 700 !important;
+}
+
+.venue-label {
+  margin: 1.45rem auto .35rem !important;
+  color: var(--theme-gold-deep, #806d4a) !important;
+  font-family: "Julius Sans One", "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.25 !important;
+  letter-spacing: .2em !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+}
+@media (max-width: 600px) {
+  .venue-label {
+    margin-top: 1.2rem !important;
+    margin-bottom: .3rem !important;
+    font-size: 1.28rem !important;
+    letter-spacing: .17em !important;
+  }
+}
+
+
+/* TARGETED MOBILE TYPOGRAPHY FIX — invitation wording and Venue heading only. */
+.invitation-message .invitation-opening,
+.invitation-message .invitation-request {
+  font-size: clamp(.82rem, 1.45vw, 1rem) !important;
+  letter-spacing: .12em !important;
+  line-height: 1.6 !important;
+}
+
+.venue-label {
+  font-family: var(--font-script, "Pinyon Script", cursive) !important;
+  font-size: clamp(1.55rem, 4.6vw, 2rem) !important;
+  font-weight: 400 !important;
+  letter-spacing: .11em !important;
+  text-transform: none !important;
+}
+
+@media (max-width: 600px) {
+  .invitation-message .invitation-opening,
+  .invitation-message .invitation-request {
+    font-size: .8rem !important;
+    letter-spacing: .105em !important;
+    line-height: 1.6 !important;
+  }
+
+  .venue-label {
+    font-size: 1.55rem !important;
+    letter-spacing: .11em !important;
+  }
+}
+
+
+/* FINAL TARGETED REFINEMENTS — close the invitation cleanly, enlarge only the
+   active gallery image, and halve the gap above the venue address. */
+.footer { display: none !important; }
+.quote-return-wrap {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 1.15rem auto 2.4rem !important;
+  position: relative !important;
+  z-index: 4 !important;
+}
+.quote-return-top {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .45rem !important;
+  padding: .42rem .8rem !important;
+  border: 1px solid var(--theme-gold-line, rgba(146,119,71,.55)) !important;
+  border-radius: 999px !important;
+  background: rgba(250,248,242,.72) !important;
+  color: var(--theme-gold-deep, #806d4a) !important;
+  font: inherit !important;
+  font-size: .78rem !important;
+  letter-spacing: .09em !important;
+  cursor: pointer !important;
+  box-shadow: 0 3px 12px rgba(91,75,48,.08) !important;
+}
+.quote-return-top:hover, .quote-return-top:focus-visible {
+  background: rgba(255,255,255,.92) !important;
+  outline: 2px solid rgba(146,119,71,.22) !important;
+  outline-offset: 2px !important;
+}
+
+/* Only the centred active image grows. The faded previous/next slides keep
+   their original dimensions, opacity, blur, and positioning. */
+.gallery-carousel .gallery-grid .gallery-slide.is-active {
+  width: 78% !important;
+  height: 93% !important;
+}
+@media (max-width: 600px) {
+  .gallery-carousel .gallery-grid .gallery-slide.is-active {
+    width: 84% !important;
+    height: 90% !important;
+  }
+}
+
+/* Halve the combined gap between the script Venue label and address block. */
+.venue-label { margin-bottom: .175rem !important; }
+.event-location-lines { margin-top: .7rem !important; }
+@media (max-width: 600px) {
+  .venue-label { margin-bottom: .15rem !important; }
+  .event-location-lines { margin-top: .7rem !important; }
+}
+
+/* DECEMBER 5 — add breathing room after the invitation sentence before the bride's name. */
+.invitation-message .invitation-request {
+  margin-bottom: 1.45rem !important;
+}
+@media (max-width: 600px) {
+  .invitation-message .invitation-request {
+    margin-bottom: 1.25rem !important;
+  }
+}
+
+/* Restore the fine vertical divider between the K and D in the opening monogram. */
+.intro-screen .intro-logo-button::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 47% !important;
+  width: 1.5px !important;
+  height: clamp(24px, 3.6vw, 60px) !important;
+  background: #b8872d !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+  transform-origin: center center !important;
+  opacity: .95 !important;
+  animation: openingKDLogoPulse 3.2s ease-in-out infinite !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
+}
+@media (max-width: 600px) {
+  .intro-screen .intro-logo-button::after {
+    height: clamp(22px, 7vw, 34px) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen .intro-logo-button::after {
+    animation: none !important;
+  }
+}
+/* FINAL FIX — synchronised KD logo and divider pulse */
+.intro-screen .intro-logo-button {
+  animation: none !important;
+}
+
+.intro-screen .intro-logo-button img,
+.intro-screen .intro-logo-button::after {
+  animation: kdSynchronizedPulse 3.2s ease-in-out infinite !important;
+  animation-delay: 0s !important;
+  transform-origin: center center !important;
+}
+
+.intro-screen .intro-logo-button img,
+.intro-screen .intro-logo-button::after {
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+@keyframes kdSynchronizedPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.075);
+  }
+}
+
+.intro-screen.is-opening .intro-logo-button img,
+.intro-screen.is-opening .intro-logo-button::after {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen .intro-logo-button img,
+  .intro-screen .intro-logo-button::after {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL OPENING MONOGRAM PULSE — DECEMBER 6
+   Animate the transparent KD artwork and its divider with
+   the same keyframes so they stay perfectly synchronised.
+   Mobile pulse reaches 125% every 2.5 seconds.
+   ========================================================= */
+
+.intro-screen .intro-logo-button img,
+.intro-screen .intro-logo-button::after {
+  animation-name: kdOpeningPulseFinal !important;
+  animation-duration: 2.5s !important;
+  animation-timing-function: ease-in-out !important;
+  animation-iteration-count: infinite !important;
+  animation-delay: 0s !important;
+  animation-fill-mode: both !important;
+  transform-origin: center center !important;
+}
+
+/* Keep the image's centring translation while it scales. */
+.intro-screen .intro-logo-button img {
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+/* Keep the divider centred on the same axis as the logo. */
+.intro-screen .intro-logo-button::after {
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+@keyframes kdOpeningPulseFinal {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.10);
+  }
+}
+
+@media (max-width: 600px) {
+  @keyframes kdOpeningPulseFinal {
+    0%, 100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.25);
+    }
+  }
+}
+
+/* Do not animate once the opening doors begin to move. */
+.intro-screen.is-opening .intro-logo-button img,
+.intro-screen.is-opening .intro-logo-button::after {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen .intro-logo-button img,
+  .intro-screen .intro-logo-button::after {
+    animation: none !important;
+  }
+}
