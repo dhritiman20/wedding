@@ -5815,7 +5815,7 @@ body:not(.intro-locked)::after {
 
 .intro-screen .intro-logo-button img,
 .intro-screen .intro-logo-button::after {
-  transform: translate(-50%, -50%) scale(1) !important;
+  transform: translate(-50%, -50%) scale(1);
 }
 
 @keyframes kdSynchronizedPulse {
@@ -5877,14 +5877,56 @@ body:not(.intro-locked)::after {
   }
 }
 
-/* FINAL MOBILE COVER ALIGNMENT — centre names, date and ornament
-   within the full opening viewport while preserving the 82svh hero
-   height, so the invitation section below does not move down. */
-@media (max-width: 600px) {
-  .hero h1,
-  .hero .hero-date,
-  .hero .date-ornament {
-    position: relative !important;
-    top: 9svh !important;
+
+/* DECEMBER 6 — opening KD logo size and pulse correction.
+   The previous !important transform declaration prevented the animation
+   from changing scale. Keep the mark centred and animate image + divider together. */
+.intro-screen .intro-logo-button {
+  width: clamp(220px, 34vw, 390px) !important;
+  height: clamp(220px, 34vw, 390px) !important;
+}
+
+.intro-screen .intro-logo-button img {
+  left: 50% !important;
+  top: 47% !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center center !important;
+  animation: kdOpeningPulseNew 2.5s ease-in-out infinite !important;
+}
+
+.intro-screen .intro-logo-button::after {
+  left: 50% !important;
+  top: 47% !important;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center center !important;
+  animation: kdOpeningPulseNew 2.5s ease-in-out infinite !important;
+}
+
+@keyframes kdOpeningPulseNew {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
   }
 }
+
+@media (max-width: 600px) {
+  .intro-screen .intro-logo-button {
+    width: min(86vw, 350px) !important;
+    height: min(86vw, 350px) !important;
+  }
+  .intro-screen .intro-logo-button img {
+    width: 100% !important;
+    height: 100% !important;
+    top: 47% !important;
+  }
+}
+
+.intro-screen.is-opening .intro-logo-button img,
+.intro-screen.is-opening .intro-logo-button::after {
+  animation: none !important;
+}
+
