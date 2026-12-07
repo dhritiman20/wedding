@@ -5732,3 +5732,15 @@ body:not(.intro-locked)::after {
     animation: none !important;
   }
 }
+
+
+/* MOBILE ONLY — lower the cover names/date/ornament group slightly.
+   Desktop positioning and all other mobile sections remain unchanged. */
+@media (max-width: 600px) {
+  .hero > h1,
+  .hero > .hero-date,
+  .hero > .date-ornament {
+    position: relative !important;
+    top: 1.5vh !important;
+  }
+}
