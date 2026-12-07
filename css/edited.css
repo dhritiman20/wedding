@@ -5737,3 +5737,22 @@ body:not(.intro-locked)::after {
     top: 1.5vh !important;
   }
 }
+
+/* MOBILE INVITATION SPACING — requested gaps only.
+   Does not affect desktop, typography, logo, leaves, or other sections. */
+@media (max-width: 600px) {
+  /* More space after “Our Forever” before the bride's name. */
+  .invitation-message .invitation-opening {
+    margin-bottom: 1.35rem !important;
+  }
+
+  /* Keep the ampersand's existing font and size; increase only its spacing. */
+  .invitation-message .invitation-with {
+    margin: 1rem 0 !important;
+  }
+
+  /* More space between the family details and the Our Story card. */
+  .invitation-message {
+    padding-bottom: 2.5rem !important;
+  }
+}
