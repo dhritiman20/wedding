@@ -5897,14 +5897,11 @@ body:not(.intro-locked)::after {
   border: 1px solid var(--theme-gold-line) !important;
   box-shadow: 0 12px 34px rgba(112, 91, 57, .10) !important;
 }
-/* SCHEDULE CARD TEXT COLOUR ONLY
-   Match the warm gold-brown used by the venue text.
-   Fonts, sizes, spacing, card styling and layout remain unchanged. */
+/* SCHEDULE CARD TEXT COLOUR ONLY */
 .schedule-card h2,
 .schedule-card .schedule-date,
 .schedule-card .schedule-day,
 .schedule-card .schedule-time {
-  color: var(--theme-gold-deep, #806d4a) !important;
+  color: #927747 !important;
 }
-
 
