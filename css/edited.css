@@ -5984,4 +5984,43 @@ body:not(.intro-locked)::after {
 .intro-screen.is-opening .intro-logo-button::after {
   animation: none !important;
 }
+/* FLOATING LEAVES — visibility and soft champagne glow
+   Append at the VERY END of css/edited.css.
+   Does not change leaf positions, drift paths, timing, logo, or page layout. */
+
+.floating-leaves {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+.floating-leaves .leaf {
+  display: block !important;
+  visibility: visible !important;
+  background: linear-gradient(135deg, #f4e6bf 0%, #d9bd7d 52%, #b89550 100%) !important;
+  box-shadow:
+    0 0 5px rgba(232, 207, 145, .62),
+    0 0 12px rgba(218, 187, 111, .46),
+    0 0 20px rgba(218, 187, 111, .26) !important;
+  filter:
+    drop-shadow(0 0 3px rgba(245, 226, 178, .62))
+    drop-shadow(0 0 8px rgba(218, 187, 111, .38)) !important;
+}
+
+@media (max-width: 600px) {
+  .floating-leaves .leaf {
+    box-shadow:
+      0 0 6px rgba(232, 207, 145, .68),
+      0 0 14px rgba(218, 187, 111, .50),
+      0 0 22px rgba(218, 187, 111, .28) !important;
+    filter:
+      drop-shadow(0 0 3px rgba(245, 226, 178, .68))
+      drop-shadow(0 0 9px rgba(218, 187, 111, .42)) !important;
+  }
+}
 
