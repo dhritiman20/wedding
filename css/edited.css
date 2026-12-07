@@ -5599,37 +5599,6 @@ body:not(.intro-locked)::after {
   }
 }
 
-
-
-/* =====================================================
-   FINAL TYPOGRAPHY — restore the supplied Darleston font
-   Keep supporting invitation copy in the existing serif font.
-   ===================================================== */
-.hero h1,
-.hero h1 .name-line,
-.hero h1 .amp,
-.invitation-message .invitation-name {
-  font-family: "Darleston", cursive !important;
-  font-style: normal !important;
-  font-weight: 400 !important;
-}
-
-.hero h1 {
-  letter-spacing: 0 !important;
-  line-height: 1.05 !important;
-}
-
-.hero h1 .amp {
-  font-size: .62em !important;
-  line-height: 1 !important;
-}
-
-.invitation-message .invitation-name {
-  font-size: clamp(2rem, 3.8vw, 2.45rem) !important;
-  line-height: 1.18 !important;
-}
-
-
 /* =====================================================
    FINAL NAME TYPOGRAPHY — Darleston
    ===================================================== */
@@ -5657,15 +5626,16 @@ body:not(.intro-locked)::after {
   line-height: 1.18 !important;
 }
 
-/* =====================================================
-   SINGLE AUTHORITATIVE KD OPENING LOGO RULESET
-   Keeps the approved size and centre position.
-   The divider is a single fine line in the PNG's central gap.
-   ===================================================== */
+
+/* =========================================================
+   OPENING MONOGRAM — single source of truth
+   The PNG contains the floral K/D artwork; the divider is
+   drawn separately and pulses in sync with the artwork.
+   ========================================================= */
 .intro-screen .intro-logo-button {
   position: absolute !important;
-  left: 50% !important;
   top: 50% !important;
+  left: 50% !important;
   width: clamp(220px, 34vw, 390px) !important;
   height: clamp(220px, 34vw, 390px) !important;
   padding: 0 !important;
@@ -5676,56 +5646,74 @@ body:not(.intro-locked)::after {
   justify-content: center !important;
   transform: translate(-50%, -50%) !important;
   transform-origin: center center !important;
+  cursor: pointer !important;
+  z-index: 7 !important;
+  opacity: 1;
+  transition: opacity 250ms ease !important;
   animation: none !important;
-  z-index: 5 !important;
-  overflow: visible !important;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .intro-screen .intro-logo-button img {
   display: block !important;
+  position: relative !important;
+  inset: auto !important;
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
-  transform: scale(1) !important;
+  margin: 0 !important;
+  transform: scale(1);
   transform-origin: center center !important;
-  animation: kdLogoPulseFinal 2.5s ease-in-out infinite !important;
+  animation: kdMonogramPulse 2.5s ease-in-out infinite !important;
   will-change: transform;
 }
 
-/* The monogram PNG has a central gap, not a printed divider.
-   This adds one thin, restrained gold line without duplicating it. */
+/* Fine vertical separator, centred in the K/D wordmark */
 .intro-screen .intro-logo-button::after {
   content: "" !important;
   position: absolute !important;
   left: 50% !important;
   top: 50% !important;
   width: 1px !important;
-  height: clamp(28px, 3vw, 42px) !important;
+  height: clamp(30px, 3.2vw, 42px) !important;
   background: #b8872d !important;
-  opacity: .82 !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  transform: translate(-50%, -50%) !important;
+  opacity: .78 !important;
+  transform: translate(-50%, -50%) scaleY(1);
   transform-origin: center center !important;
-  animation: kdDividerPulseFinal 2.5s ease-in-out infinite !important;
+  animation: kdDividerPulse 2.5s ease-in-out infinite !important;
   pointer-events: none !important;
-  z-index: 6 !important;
+  z-index: 2 !important;
 }
 
-@keyframes kdLogoPulseFinal {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.10); }
+.intro-screen .intro-logo-button:hover {
+  transform: translate(-50%, -50%) !important;
 }
 
-@keyframes kdDividerPulseFinal {
-  0%, 100% { opacity: .72; transform: translate(-50%, -50%) scaleY(1); }
-  50% { opacity: .95; transform: translate(-50%, -50%) scaleY(1.08); }
+.intro-screen .intro-logo-button:focus-visible {
+  outline: 2px solid #b79a53;
+  outline-offset: 8px;
+  border-radius: 50%;
 }
 
-.intro-screen.is-opening .intro-logo-button,
+.intro-screen.is-opening .intro-logo-button {
+  opacity: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  pointer-events: none !important;
+}
+
 .intro-screen.is-opening .intro-logo-button img,
 .intro-screen.is-opening .intro-logo-button::after {
   animation: none !important;
+}
+
+@keyframes kdMonogramPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@keyframes kdDividerPulse {
+  0%, 100% { transform: translate(-50%, -50%) scaleY(1); }
+  50% { transform: translate(-50%, -50%) scaleY(1.12); }
 }
 
 @media (max-width: 600px) {
@@ -5734,7 +5722,7 @@ body:not(.intro-locked)::after {
     height: min(86vw, 350px) !important;
   }
   .intro-screen .intro-logo-button::after {
-    height: clamp(24px, 7vw, 34px) !important;
+    height: clamp(26px, 7vw, 34px) !important;
   }
 }
 
