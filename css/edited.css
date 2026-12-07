@@ -4700,7 +4700,6 @@ body:not(.intro-locked)::after {
   background-color: #f8f4eb !important;
   background-image: url("../assets/img/opening-screen-ivory-gold-floral.webp") !important;
   background-repeat: no-repeat !important;
-  background-size: 100vw 100vh !important; /* Android fallback */
   background-size: 100vw 100dvh !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -5739,191 +5738,22 @@ body:not(.intro-locked)::after {
   }
 }
 
-/* MOBILE INVITATION SPACING — requested gaps only.
-   Does not affect desktop, typography, logo, leaves, or other sections. */
+
+/* MOBILE GALLERY ENLARGEMENT — increase the full carousel display area.
+   Mobile only; desktop dimensions and all other sections remain unchanged. */
 @media (max-width: 600px) {
-  /* Double the gap after “Our Forever” before the bride's name. */
-  .invitation-message .invitation-opening {
-    margin-bottom: 2.7rem !important;
+  .gallery-carousel {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 0 20px !important;
   }
 
-  /* Keep the ampersand's existing font and size; preserve its spacing. */
-  .invitation-message .invitation-with {
-    margin: 1rem 0 !important;
+  .gallery-carousel .gallery-grid {
+    height: clamp(440px, 118vw, 560px) !important;
   }
 
-  /* Double the invitation's bottom spacer before the Our Story section. */
-  .invitation-message {
-    padding-bottom: 5rem !important;
-  }
-}
-
-
-/* INVITATION MESSAGE — match the supplied floral reference image.
-   Scoped only to the invitation text block; all other page sections remain unchanged. */
-.invitation-message {
-  width: min(94%, 900px) !important;
-  gap: 0 !important;
-  padding-left: 1rem !important;
-  padding-right: 1rem !important;
-}
-
-.invitation-message .invitation-opening,
-.invitation-message .invitation-request {
-  color: #604a35 !important;
-  font-family: "Cormorant Garamond", Georgia, serif !important;
-  font-size: clamp(1.05rem, 1.55vw, 1.28rem) !important;
-  font-weight: 500 !important;
-  letter-spacing: .17em !important;
-  line-height: 1.85 !important;
-  text-align: center !important;
-  text-transform: uppercase !important;
-}
-
-.invitation-message .invitation-opening {
-  margin: 0 0 1.05rem !important;
-}
-
-.invitation-divider {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: .7rem !important;
-  width: min(48%, 310px) !important;
-  margin: 0 auto 1.65rem !important;
-  color: #9a8050 !important;
-}
-.invitation-divider-line {
-  display: block !important;
-  flex: 1 1 auto !important;
-  height: 1px !important;
-  background: currentColor !important;
-  opacity: .75 !important;
-}
-.invitation-divider-flower {
-  display: block !important;
-  flex: 0 0 auto !important;
-  width: 2.25rem !important;
-  height: 1.9rem !important;
-}
-
-.invitation-message .invitation-request {
-  margin: 0 0 2.25rem !important;
-}
-
-.invitation-message .invitation-name {
-  color: #4f382d !important;
-  font-family: "Darleston", "Bodoni 72", "Brush Script MT", cursive !important;
-  font-size: clamp(2.35rem, 3.6vw, 3.05rem) !important;
-  font-weight: 400 !important;
-  line-height: 1.2 !important;
-  margin: 0 !important;
-}
-
-.invitation-message .invitation-family {
-  color: #604a35 !important;
-  font-family: "Cormorant Garamond", Georgia, serif !important;
-  font-size: clamp(.95rem, 1.25vw, 1.12rem) !important;
-  font-weight: 400 !important;
-  line-height: 1.45 !important;
-  letter-spacing: 0 !important;
-  white-space: normal !important;
-  margin: .25rem 0 0 !important;
-}
-
-.invitation-message .invitation-with {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 1.1rem !important;
-  width: min(48%, 330px) !important;
-  margin: 2.1rem auto 2.15rem !important;
-  color: #604a35 !important;
-  font-family: "Cormorant Garamond", Georgia, serif !important;
-  font-size: 2rem !important;
-  font-weight: 400 !important;
-  line-height: 1 !important;
-}
-.invitation-message .invitation-with::before,
-.invitation-message .invitation-with::after {
-  content: "" !important;
-  display: block !important;
-  flex: 1 1 auto !important;
-  height: 1px !important;
-  background: #9a8050 !important;
-  opacity: .75 !important;
-}
-
-@media (max-width: 600px) {
-  .invitation-message {
-    width: min(96%, 560px) !important;
-    padding-left: .35rem !important;
-    padding-right: .35rem !important;
-  }
-  .invitation-message .invitation-opening,
-  .invitation-message .invitation-request {
-    font-size: clamp(.98rem, 3.55vw, 1.12rem) !important;
-    letter-spacing: .14em !important;
-    line-height: 1.85 !important;
-  }
-  .invitation-message .invitation-opening { margin-bottom: .9rem !important; }
-  .invitation-divider {
-    width: 48% !important;
-    gap: .55rem !important;
-    margin-bottom: 1.45rem !important;
-  }
-  .invitation-divider-flower { width: 2rem !important; height: 1.75rem !important; }
-  .invitation-message .invitation-request { margin-bottom: 2rem !important; }
-  .invitation-message .invitation-name {
-    font-size: clamp(2.15rem, 8.2vw, 2.55rem) !important;
-    line-height: 1.2 !important;
-  }
-  .invitation-message .invitation-family {
-    font-size: clamp(.88rem, 3.55vw, .98rem) !important;
-    line-height: 1.45 !important;
-    white-space: normal !important;
-  }
-  .invitation-message .invitation-with {
-    width: 48% !important;
-    margin: 1.8rem auto 1.9rem !important;
-    font-size: 1.8rem !important;
-  }
-}
-
-
-/* STORY CARD COLOUR ONLY — match the open face to the ivory/gold event blocks. */
-.story-card-back {
-  background: rgba(250, 248, 242, .96) !important;
-  border: 1px solid var(--theme-gold-line) !important;
-  box-shadow: 0 12px 34px rgba(112, 91, 57, .10) !important;
-}
-/* SCHEDULE CARD TEXT COLOUR — exact match to the Venue heading. */
-.schedule .schedule-cards .schedule-card h2,
-.schedule .schedule-cards .schedule-card .schedule-date,
-.schedule .schedule-cards .schedule-card .schedule-day,
-.schedule .schedule-cards .schedule-card .schedule-time {
-  color: #806d4a !important;
-}
-/* Fine adjustment: raise the K | D divider slightly */
-.intro-screen .intro-logo-button::after {
-  top: calc(50% - 2px) !important;
-}
-
-
-/* FINAL GALLERY IMAGE FIT — preserve each portrait's native aspect ratio.
-   Overrides the earlier fixed slide dimensions without changing carousel
-   positioning, transitions, side previews, arrows, or pagination. */
-.gallery-carousel .gallery-grid .gallery-slide.is-active {
-  width: auto !important;
-  height: auto !important;
-  max-width: 78% !important;
-  max-height: 93% !important;
-  object-fit: contain !important;
-  box-sizing: border-box !important;
-}
-@media (max-width: 600px) {
   .gallery-carousel .gallery-grid .gallery-slide.is-active {
-    max-width: 84% !important;
-    max-height: 90% !important;
+    width: 88% !important;
+    height: 92% !important;
   }
 }
