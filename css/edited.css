@@ -5904,3 +5904,7 @@ body:not(.intro-locked)::after {
 .schedule .schedule-cards .schedule-card .schedule-time {
   color: #806d4a !important;
 }
+/* Fine adjustment: raise the K | D divider slightly */
+.intro-screen .intro-logo-button::after {
+  top: calc(50% - 2px) !important;
+}
