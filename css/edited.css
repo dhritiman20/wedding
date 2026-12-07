@@ -5923,3 +5923,24 @@ body:not(.intro-locked)::after {
     object-fit: contain !important;
   }
 }
+
+/* GALLERY FIX — keep the full photo visible without white side bands.
+   Let each image use its own intrinsic aspect ratio; retain the existing carousel layout. */
+.gallery-carousel .gallery-grid .gallery-slide,
+.gallery-carousel .gallery-grid .gallery-slide.is-active {
+  width: auto !important;
+  height: auto !important;
+  max-width: 78% !important;
+  max-height: 93% !important;
+  object-fit: contain !important;
+}
+@media (max-width: 600px) {
+  .gallery-carousel .gallery-grid .gallery-slide,
+  .gallery-carousel .gallery-grid .gallery-slide.is-active {
+    width: auto !important;
+    height: auto !important;
+    max-width: 84% !important;
+    max-height: 90% !important;
+    object-fit: contain !important;
+  }
+}
