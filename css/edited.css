@@ -5897,11 +5897,10 @@ body:not(.intro-locked)::after {
   border: 1px solid var(--theme-gold-line) !important;
   box-shadow: 0 12px 34px rgba(112, 91, 57, .10) !important;
 }
-/* SCHEDULE CARD TEXT COLOUR ONLY */
-.schedule-card h2,
-.schedule-card .schedule-date,
-.schedule-card .schedule-day,
-.schedule-card .schedule-time {
-  color: #927747 !important;
+/* SCHEDULE CARD TEXT COLOUR — exact match to the Venue heading. */
+.schedule .schedule-cards .schedule-card h2,
+.schedule .schedule-cards .schedule-card .schedule-date,
+.schedule .schedule-cards .schedule-card .schedule-day,
+.schedule .schedule-cards .schedule-card .schedule-time {
+  color: #806d4a !important;
 }
-
