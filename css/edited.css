@@ -2,12 +2,12 @@
    WEDDING INVITATION — CUSTOM STYLES
    ========================================================= */
 
-/* Darleston calligraphy font — repaired declaration */
+/* Darleston calligraphy font — verified asset path relative to css/edited.css */
 @font-face {
   font-family: "Darleston";
   src: url("../assets/fonts/Darleston.otf") format("opentype");
-  font-weight: 400;
   font-style: normal;
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -192,31 +192,24 @@ body.intro-locked { overflow:hidden; }
 .intro-botanical.corner-tr { top:0; right:0; transform:rotate(180deg); transform-origin:center; }
 .intro-botanical.corner-bl { bottom:0; left:0; }
 
-.intro-logo-button {
-  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-  width:clamp(130px,20vw,230px); height:clamp(130px,20vw,230px); padding:0; border:0;
-  background:transparent; display:flex; align-items:center; justify-content:center;
-  cursor:pointer; z-index:5; -webkit-tap-highlight-color:transparent; transition: opacity 250ms ease, transform 250ms ease;
-}
-.intro-logo-button img { display:block; width:100%; height:100%; object-fit:contain; }
+
+
 .intro-tap-hint {
   position:absolute; top:calc(50% + clamp(65px,10vw,115px) + 18px); left:50%;
   transform:translateX(-50%); margin:0; color:#786b4b; font-family:"Karla",sans-serif;
   font-size:.78rem; font-weight:400; letter-spacing:.18em; text-transform:uppercase;
   white-space:nowrap; pointer-events:none; user-select:none; z-index:5; transition:opacity 250ms ease;
 }
-.intro-logo-button:hover {
-  transform: translate(-50%, -50%);
-}
-.intro-logo-button:focus-visible { outline:2px solid #b79a53; outline-offset:8px; border-radius:50%; }
-.intro-screen.is-opening .intro-logo-button { opacity:0; transform:translate(-50%,-50%) scale(.94); pointer-events:none; }
+
+
+
 .intro-screen.is-opening .intro-tap-hint { opacity:0; }
 @media (max-width:600px) {
   .intro-botanical { width:clamp(105px,30vw,175px); max-width:175px; }
-  .intro-logo-button { width:clamp(120px,34vw,175px); height:clamp(120px,34vw,175px); }
+  
   .intro-tap-hint { top:calc(50% + clamp(60px,17vw,88px) + 16px); font-size:.7rem; letter-spacing:.15em; }
 }
-@media (prefers-reduced-motion:reduce) { .intro-door, .intro-logo-button { transition-duration:1ms; } }
+@media (prefers-reduced-motion:reduce) {  }
 
 /* Keep the user's bold date styling */
 .hero .hero-date, .footer .footer-date { font-weight:700 !important; color:#242019 !important; }
@@ -313,15 +306,10 @@ body.intro-locked { overflow:hidden; }
 }
 
 /* Animate the image, not the centred button */
-.intro-screen .intro-logo-button img {
-  animation: logoInvitationPulse 2s ease-in-out infinite;
-  transform-origin: center center;
-}
+
 
 /* Stop pulsing when the invitation opens */
-.intro-screen.is-opening .intro-logo-button img {
-  animation: none !important;
-}
+
 
 /* Respect reduced-motion preferences */
 /* The opening monogram pulse is intentionally retained as requested. */
@@ -1155,23 +1143,9 @@ body::before { display: none !important; }
   background-position: right center !important;
   transform-origin: right center !important;
 }
-.intro-screen .intro-logo-button {
-  width: min(46vw, 520px) !important;
-  height: min(58vh, 560px) !important;
-  top: 47% !important;
-  z-index: 7 !important;
-  opacity: 0;
-  background: transparent !important;
-}
-.intro-screen .intro-logo-button img,
-.intro-screen .intro-tap-hint,
-.intro-screen .intro-floral-top {
-  display: none !important;
-}
-.intro-screen.is-opening .intro-logo-button {
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
+
+
+
 
 /* Main page: one continuous watercolor artwork with organically blended
    floral corners. A fixed viewport layer prevents the artwork stretching
@@ -1236,10 +1210,7 @@ body::before {
   letter-spacing: -2px;
 }
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button {
-    width: 76vw !important;
-    height: 58vh !important;
-  }
+  
   .music-toggle {
     width: 48px !important;
     height: 48px !important;
@@ -1345,42 +1316,15 @@ body:not(.intro-locked)::before {
 /* Restore a gentle pulse to the KD monogram on the opening artwork.
    The overlay is a precisely aligned crop of the same approved artwork,
    so no second logo asset or visual redesign is introduced. */
-.intro-screen .intro-logo-button {
-  width: 28vw !important;
-  height: 38vh !important;
-  top: 40% !important;
-  left: 50% !important;
-  opacity: 1 !important;
-  transform: translate(-50%, -50%) !important;
-  background-image: url("../assets/img/opening-screen-design.webp") !important;
-  background-repeat: no-repeat !important;
-  background-size: 100vw 100dvh !important;
-  background-position: center 34% !important;
-  animation: openingMonogramPulse 3.2s ease-in-out infinite !important;
-}
-.intro-screen .intro-logo-button img {
-  display: none !important;
-}
-@keyframes openingMonogramPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.045); }
-}
-.intro-screen.is-opening .intro-logo-button {
-  opacity: 0 !important;
-  animation: none !important;
-  pointer-events: none !important;
-}
+
+
+
+
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button {
-    width: 48vw !important;
-    height: 38vh !important;
-    top: 40% !important;
-    background-size: 100vw 100dvh !important;
-    background-position: center 34% !important;
-  }
+  
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro-screen .intro-logo-button { animation: none !important; }
+  
 }
 
 
@@ -1389,54 +1333,13 @@ body:not(.intro-locked)::before {
 .intro-screen .intro-door {
   background-image: url("../assets/img/opening-screen-background-clean.webp") !important;
 }
-.intro-screen .intro-logo-button {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  top: 0 !important;
-  left: 0 !important;
-  transform: none !important;
-  opacity: 1 !important;
-  display: block !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  animation: none !important;
-  z-index: 8 !important;
-}
-.intro-screen .intro-logo-button img {
-  display: block !important;
-  position: absolute !important;
-  left: 50% !important;
-  top: 47% !important;
-  width: min(44vw, 760px) !important;
-  height: auto !important;
-  aspect-ratio: 1 / 1 !important;
-  object-fit: contain !important;
-  margin: 0 !important;
-  transform: translate(-50%, -50%) scale(1);
-  transform-origin: center center;
-  filter: brightness(0) saturate(100%) invert(11%) sepia(52%) saturate(2790%) hue-rotate(257deg) brightness(78%) contrast(105%) !important;
-  animation: openingKDLogoPulse 3.2s ease-in-out infinite !important;
-  pointer-events: none !important;
-}
-@keyframes openingKDLogoPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.055); }
-}
-.intro-screen.is-opening .intro-logo-button {
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-.intro-screen.is-opening .intro-logo-button img {
-  animation: none !important;
-}
+
+
+
+
+
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button img {
-    width: min(82vw, 430px) !important;
-    top: 47% !important;
-  }
+  
 }
 /* The opening monogram pulse is intentionally retained as requested. */
 
@@ -1509,10 +1412,7 @@ body:not(.intro-locked)::before {
     background-position: right center !important;
   }
   /* The KD monogram stays as its own animated transparent image. */
-  .intro-screen .intro-logo-button img {
-    width: min(72vw, 430px) !important;
-    top: 48% !important;
-  }
+  
   /* Reintroduce the opening instruction as live text on the portrait layout. */
   .intro-screen .intro-tap-hint {
     display: block !important;
@@ -2053,24 +1953,8 @@ body:not(.intro-locked)::after {
 .intro-screen .intro-door-right {
   background-position: right center !important;
 }
-.intro-screen .intro-logo-button {
-  width: clamp(145px, 22vw, 230px) !important;
-  height: clamp(145px, 22vw, 230px) !important;
-  top: 43% !important;
-  left: 50% !important;
-  opacity: 1 !important;
-  transform: translate(-50%, -50%) !important;
-  background: transparent !important;
-  background-image: none !important;
-  animation: openingMonogramPulse 3.2s ease-in-out infinite !important;
-  z-index: 7 !important;
-}
-.intro-screen .intro-logo-button img {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important;
-}
+
+
 .intro-screen .intro-tap-hint {
   display: block !important;
   top: calc(43% + clamp(72px, 11vw, 116px) + 22px) !important;
@@ -2083,20 +1967,12 @@ body:not(.intro-locked)::after {
   opacity: 1 !important;
   z-index: 7 !important;
 }
-.intro-screen.is-opening .intro-logo-button {
-  opacity: 0 !important;
-  animation: none !important;
-  pointer-events: none !important;
-}
+
 .intro-screen.is-opening .intro-tap-hint {
   opacity: 0 !important;
 }
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button {
-    width: clamp(128px, 37vw, 176px) !important;
-    height: clamp(128px, 37vw, 176px) !important;
-    top: 42% !important;
-  }
+  
   .intro-screen .intro-tap-hint {
     top: calc(42% + clamp(64px, 18.5vw, 88px) + 20px) !important;
     font-size: .68rem !important;
@@ -2107,18 +1983,12 @@ body:not(.intro-locked)::after {
 
 /* FINAL TWEAK — double the opening KD monogram size only.
    Keep the existing background, door animation and all other visuals unchanged. */
-.intro-screen .intro-logo-button {
-  width: clamp(290px, 44vw, 460px) !important;
-  height: clamp(290px, 44vw, 460px) !important;
-}
+
 .intro-screen .intro-tap-hint {
   top: calc(43% + clamp(144px, 22vw, 232px) + 22px) !important;
 }
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button {
-    width: clamp(256px, 74vw, 352px) !important;
-    height: clamp(256px, 74vw, 352px) !important;
-  }
+  
   .intro-screen .intro-tap-hint {
     top: calc(42% + clamp(128px, 37vw, 176px) + 20px) !important;
   }
@@ -2369,9 +2239,7 @@ body:not(.intro-locked)::after {
 }
 
 /* Opening screen: never recolour the supplied gold artwork. */
-.intro-screen .intro-logo-button img {
-  filter: none !important;
-}
+
 /* No visible door seam or frame line. */
 .intro-screen .intro-door-left,
 .intro-screen .intro-door-right {
@@ -2834,30 +2702,12 @@ body:not(.intro-locked)::after {
 }
 
 /* Restore the fine vertical divider between the K and D in the opening monogram. */
-.intro-screen .intro-logo-button::after {
-  content: "" !important;
-  position: absolute !important;
-  left: 50% !important;
-  top: 47% !important;
-  width: 1.5px !important;
-  height: clamp(24px, 3.6vw, 60px) !important;
-  background: #b8872d !important;
-  transform: translate(-50%, -50%) scale(1) !important;
-  transform-origin: center center !important;
-  opacity: .95 !important;
-  animation: openingKDLogoPulse 3.2s ease-in-out infinite !important;
-  pointer-events: none !important;
-  z-index: 10 !important;
-}
+
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button::after {
-    height: clamp(22px, 7vw, 34px) !important;
-  }
+  
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro-screen .intro-logo-button::after {
-    animation: none !important;
-  }
+  
 }
 
 /* =========================================================
@@ -2871,45 +2721,20 @@ body:not(.intro-locked)::after {
 
 /* Animate only the logo artwork. The button remains fixed at 50/50,
    preventing the monogram from drifting or shifting sideways. */
-@keyframes openingKDLogoPulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.12); }
-}
 
-@keyframes openingKDDividerPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50%      { transform: translate(-50%, -50%) scale(1.12); }
-}
 
-.intro-screen .intro-logo-button {
-  left: 50% !important;
-  top: 50% !important;
-  transform: translate(-50%, -50%) !important;
-}
 
-.intro-screen .intro-logo-button img {
-  display: block !important;
-  transform-origin: center center !important;
-  animation: openingKDLogoPulse 2.5s ease-in-out infinite !important;
-  will-change: transform;
-}
 
-.intro-screen .intro-logo-button::after {
-  left: 50% !important;
-  top: 47% !important;
-  transform-origin: center center !important;
-  animation: openingKDDividerPulse 2.5s ease-in-out infinite !important;
-  will-change: transform;
-}
+
+
+
+
+
 
 /* Keep the pulse because it is an intentional part of this invitation. */
 @media (prefers-reduced-motion: reduce) {
-  .intro-screen .intro-logo-button img {
-    animation: openingKDLogoPulse 2.5s ease-in-out infinite !important;
-  }
-  .intro-screen .intro-logo-button::after {
-    animation: openingKDDividerPulse 2.5s ease-in-out infinite !important;
-  }
+  
+  
 }
 
 /* Cover: enforce true horizontal centring for names and date.
@@ -3124,31 +2949,24 @@ body.intro-locked { overflow:hidden; }
 .intro-botanical.corner-tr { top:0; right:0; transform:rotate(180deg); transform-origin:center; }
 .intro-botanical.corner-bl { bottom:0; left:0; }
 
-.intro-logo-button {
-  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-  width:clamp(130px,20vw,230px); height:clamp(130px,20vw,230px); padding:0; border:0;
-  background:transparent; display:flex; align-items:center; justify-content:center;
-  cursor:pointer; z-index:5; -webkit-tap-highlight-color:transparent; transition: opacity 250ms ease, transform 250ms ease;
-}
-.intro-logo-button img { display:block; width:100%; height:100%; object-fit:contain; }
+
+
 .intro-tap-hint {
   position:absolute; top:calc(50% + clamp(65px,10vw,115px) + 18px); left:50%;
   transform:translateX(-50%); margin:0; color:#786b4b; font-family:"Karla",sans-serif;
   font-size:.78rem; font-weight:400; letter-spacing:.18em; text-transform:uppercase;
   white-space:nowrap; pointer-events:none; user-select:none; z-index:5; transition:opacity 250ms ease;
 }
-.intro-logo-button:hover {
-  transform: translate(-50%, -50%);
-}
-.intro-logo-button:focus-visible { outline:2px solid #b79a53; outline-offset:8px; border-radius:50%; }
-.intro-screen.is-opening .intro-logo-button { opacity:0; transform:translate(-50%,-50%) scale(.94); pointer-events:none; }
+
+
+
 .intro-screen.is-opening .intro-tap-hint { opacity:0; }
 @media (max-width:600px) {
   .intro-botanical { width:clamp(105px,30vw,175px); max-width:175px; }
-  .intro-logo-button { width:clamp(120px,34vw,175px); height:clamp(120px,34vw,175px); }
+  
   .intro-tap-hint { top:calc(50% + clamp(60px,17vw,88px) + 16px); font-size:.7rem; letter-spacing:.15em; }
 }
-@media (prefers-reduced-motion:reduce) { .intro-door, .intro-logo-button { transition-duration:1ms; } }
+@media (prefers-reduced-motion:reduce) {  }
 
 /* Keep the user's bold date styling */
 .hero .hero-date, .footer .footer-date { font-weight:700 !important; color:#242019 !important; }
@@ -3245,15 +3063,10 @@ body.intro-locked { overflow:hidden; }
 }
 
 /* Animate the image, not the centred button */
-.intro-screen .intro-logo-button img {
-  animation: logoInvitationPulse 2s ease-in-out infinite;
-  transform-origin: center center;
-}
+
 
 /* Stop pulsing when the invitation opens */
-.intro-screen.is-opening .intro-logo-button img {
-  animation: none !important;
-}
+
 
 /* Respect reduced-motion preferences */
 /* The opening monogram pulse is intentionally retained as requested. */
@@ -4087,23 +3900,9 @@ body::before { display: none !important; }
   background-position: right center !important;
   transform-origin: right center !important;
 }
-.intro-screen .intro-logo-button {
-  width: min(46vw, 520px) !important;
-  height: min(58vh, 560px) !important;
-  top: 47% !important;
-  z-index: 7 !important;
-  opacity: 0;
-  background: transparent !important;
-}
-.intro-screen .intro-logo-button img,
-.intro-screen .intro-tap-hint,
-.intro-screen .intro-floral-top {
-  display: none !important;
-}
-.intro-screen.is-opening .intro-logo-button {
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
+
+
+
 
 /* Main page: one continuous watercolor artwork with organically blended
    floral corners. A fixed viewport layer prevents the artwork stretching
@@ -4168,10 +3967,7 @@ body::before {
   letter-spacing: -2px;
 }
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button {
-    width: 76vw !important;
-    height: 58vh !important;
-  }
+  
   .music-toggle {
     width: 48px !important;
     height: 48px !important;
@@ -4277,42 +4073,15 @@ body:not(.intro-locked)::before {
 /* Restore a gentle pulse to the KD monogram on the opening artwork.
    The overlay is a precisely aligned crop of the same approved artwork,
    so no second logo asset or visual redesign is introduced. */
-.intro-screen .intro-logo-button {
-  width: 28vw !important;
-  height: 38vh !important;
-  top: 40% !important;
-  left: 50% !important;
-  opacity: 1 !important;
-  transform: translate(-50%, -50%) !important;
-  background-image: url("../assets/img/opening-screen-design.webp") !important;
-  background-repeat: no-repeat !important;
-  background-size: 100vw 100dvh !important;
-  background-position: center 34% !important;
-  animation: openingMonogramPulse 3.2s ease-in-out infinite !important;
-}
-.intro-screen .intro-logo-button img {
-  display: none !important;
-}
-@keyframes openingMonogramPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.045); }
-}
-.intro-screen.is-opening .intro-logo-button {
-  opacity: 0 !important;
-  animation: none !important;
-  pointer-events: none !important;
-}
+
+
+
+
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button {
-    width: 48vw !important;
-    height: 38vh !important;
-    top: 40% !important;
-    background-size: 100vw 100dvh !important;
-    background-position: center 34% !important;
-  }
+  
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro-screen .intro-logo-button { animation: none !important; }
+  
 }
 
 
@@ -4321,54 +4090,13 @@ body:not(.intro-locked)::before {
 .intro-screen .intro-door {
   background-image: url("../assets/img/opening-screen-background-clean.webp") !important;
 }
-.intro-screen .intro-logo-button {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  top: 0 !important;
-  left: 0 !important;
-  transform: none !important;
-  opacity: 1 !important;
-  display: block !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  animation: none !important;
-  z-index: 8 !important;
-}
-.intro-screen .intro-logo-button img {
-  display: block !important;
-  position: absolute !important;
-  left: 50% !important;
-  top: 47% !important;
-  width: min(44vw, 760px) !important;
-  height: auto !important;
-  aspect-ratio: 1 / 1 !important;
-  object-fit: contain !important;
-  margin: 0 !important;
-  transform: translate(-50%, -50%) scale(1);
-  transform-origin: center center;
-  filter: brightness(0) saturate(100%) invert(11%) sepia(52%) saturate(2790%) hue-rotate(257deg) brightness(78%) contrast(105%) !important;
-  animation: openingKDLogoPulse 3.2s ease-in-out infinite !important;
-  pointer-events: none !important;
-}
-@keyframes openingKDLogoPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.055); }
-}
-.intro-screen.is-opening .intro-logo-button {
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-.intro-screen.is-opening .intro-logo-button img {
-  animation: none !important;
-}
+
+
+
+
+
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button img {
-    width: min(82vw, 430px) !important;
-    top: 47% !important;
-  }
+  
 }
 /* The opening monogram pulse is intentionally retained as requested. */
 
@@ -4441,10 +4169,7 @@ body:not(.intro-locked)::before {
     background-position: right center !important;
   }
   /* The KD monogram stays as its own animated transparent image. */
-  .intro-screen .intro-logo-button img {
-    width: min(72vw, 430px) !important;
-    top: 48% !important;
-  }
+  
   /* Reintroduce the opening instruction as live text on the portrait layout. */
   .intro-screen .intro-tap-hint {
     display: block !important;
@@ -4985,24 +4710,8 @@ body:not(.intro-locked)::after {
 .intro-screen .intro-door-right {
   background-position: right center !important;
 }
-.intro-screen .intro-logo-button {
-  width: clamp(145px, 22vw, 230px) !important;
-  height: clamp(145px, 22vw, 230px) !important;
-  top: 43% !important;
-  left: 50% !important;
-  opacity: 1 !important;
-  transform: translate(-50%, -50%) !important;
-  background: transparent !important;
-  background-image: none !important;
-  animation: openingMonogramPulse 3.2s ease-in-out infinite !important;
-  z-index: 7 !important;
-}
-.intro-screen .intro-logo-button img {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important;
-}
+
+
 .intro-screen .intro-tap-hint {
   display: block !important;
   top: calc(43% + clamp(72px, 11vw, 116px) + 22px) !important;
@@ -5015,20 +4724,12 @@ body:not(.intro-locked)::after {
   opacity: 1 !important;
   z-index: 7 !important;
 }
-.intro-screen.is-opening .intro-logo-button {
-  opacity: 0 !important;
-  animation: none !important;
-  pointer-events: none !important;
-}
+
 .intro-screen.is-opening .intro-tap-hint {
   opacity: 0 !important;
 }
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button {
-    width: clamp(128px, 37vw, 176px) !important;
-    height: clamp(128px, 37vw, 176px) !important;
-    top: 42% !important;
-  }
+  
   .intro-screen .intro-tap-hint {
     top: calc(42% + clamp(64px, 18.5vw, 88px) + 20px) !important;
     font-size: .68rem !important;
@@ -5039,18 +4740,12 @@ body:not(.intro-locked)::after {
 
 /* FINAL TWEAK — double the opening KD monogram size only.
    Keep the existing background, door animation and all other visuals unchanged. */
-.intro-screen .intro-logo-button {
-  width: clamp(290px, 44vw, 460px) !important;
-  height: clamp(290px, 44vw, 460px) !important;
-}
+
 .intro-screen .intro-tap-hint {
   top: calc(43% + clamp(144px, 22vw, 232px) + 22px) !important;
 }
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button {
-    width: clamp(256px, 74vw, 352px) !important;
-    height: clamp(256px, 74vw, 352px) !important;
-  }
+  
   .intro-screen .intro-tap-hint {
     top: calc(42% + clamp(128px, 37vw, 176px) + 20px) !important;
   }
@@ -5301,9 +4996,7 @@ body:not(.intro-locked)::after {
 }
 
 /* Opening screen: never recolour the supplied gold artwork. */
-.intro-screen .intro-logo-button img {
-  filter: none !important;
-}
+
 /* No visible door seam or frame line. */
 .intro-screen .intro-door-left,
 .intro-screen .intro-door-right {
@@ -5766,67 +5459,26 @@ body:not(.intro-locked)::after {
 }
 
 /* Restore the fine vertical divider between the K and D in the opening monogram. */
-.intro-screen .intro-logo-button::after {
-  content: "" !important;
-  position: absolute !important;
-  left: 50% !important;
-  top: 47% !important;
-  width: 1.5px !important;
-  height: clamp(24px, 3.6vw, 60px) !important;
-  background: #b8872d !important;
-  transform: translate(-50%, -50%) scale(1) !important;
-  transform-origin: center center !important;
-  opacity: .95 !important;
-  animation: openingKDLogoPulse 3.2s ease-in-out infinite !important;
-  pointer-events: none !important;
-  z-index: 10 !important;
-}
+
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button::after {
-    height: clamp(22px, 7vw, 34px) !important;
-  }
+  
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro-screen .intro-logo-button::after {
-    animation: none !important;
-  }
+  
 }
 /* FINAL FIX — synchronised KD logo and divider pulse */
-.intro-screen .intro-logo-button {
-  animation: none !important;
-}
 
-.intro-screen .intro-logo-button img,
-.intro-screen .intro-logo-button::after {
-  animation: kdSynchronizedPulse 3.2s ease-in-out infinite !important;
-  animation-delay: 0s !important;
-  transform-origin: center center !important;
-}
 
-.intro-screen .intro-logo-button img,
-.intro-screen .intro-logo-button::after {
-  transform: translate(-50%, -50%) scale(1);
-}
 
-@keyframes kdSynchronizedPulse {
-  0%, 100% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-  50% {
-    transform: translate(-50%, -50%) scale(1.075);
-  }
-}
 
-.intro-screen.is-opening .intro-logo-button img,
-.intro-screen.is-opening .intro-logo-button::after {
-  animation: none !important;
-}
+
+
+
+
+
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-screen .intro-logo-button img,
-  .intro-screen .intro-logo-button::after {
-    animation: none !important;
-  }
+  
 }
 
 /* DECEMBER 6 — mobile invitation vertical spacing.
@@ -5871,109 +5523,42 @@ body:not(.intro-locked)::after {
 /* DECEMBER 6 — opening KD logo size and pulse correction.
    The previous !important transform declaration prevented the animation
    from changing scale. Keep the mark centred and animate image + divider together. */
-.intro-screen .intro-logo-button {
-  width: clamp(220px, 34vw, 390px) !important;
-  height: clamp(220px, 34vw, 390px) !important;
-}
 
-.intro-screen .intro-logo-button img {
-  left: 50% !important;
-  top: 47% !important;
-  width: 100% !important;
-  height: 100% !important;
-  transform: translate(-50%, -50%) scale(1);
-  transform-origin: center center !important;
-  animation: kdOpeningPulseNew 2.5s ease-in-out infinite !important;
-}
 
-.intro-screen .intro-logo-button::after {
-  left: 50% !important;
-  top: 47% !important;
-  transform: translate(-50%, -50%) scale(1);
-  transform-origin: center center !important;
-  animation: kdOpeningPulseNew 2.5s ease-in-out infinite !important;
-}
 
-@keyframes kdOpeningPulseNew {
-  0%, 100% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-  50% {
-    transform: translate(-50%, -50%) scale(1.15);
-  }
-}
+
+
+
+
 
 @media (max-width: 600px) {
-  .intro-screen .intro-logo-button {
-    width: min(86vw, 350px) !important;
-    height: min(86vw, 350px) !important;
-  }
-  .intro-screen .intro-logo-button img {
-    width: 100% !important;
-    height: 100% !important;
-    top: 47% !important;
-  }
+  
+  
 }
 
-.intro-screen.is-opening .intro-logo-button img,
-.intro-screen.is-opening .intro-logo-button::after {
-  animation: none !important;
-}
+
 
 /* =====================================================
    FINAL OPENING LOGO FIX — DECEMBER 7
    2.5-second pulse, 15% enlargement, centred position
    ===================================================== */
 
-.intro-screen .intro-logo-button {
-  left: 50% !important;
-  top: 50% !important;
-  transform: translate(-50%, -50%) !important;
-  animation: none !important;
-}
+
 
 /* Animate the actual PNG without shifting its position */
-.intro-screen .intro-logo-button img {
-  display: block !important;
-  position: static !important;
-  width: 100% !important;
-  height: 100% !important;
-  transform: scale(1) !important;
-  transform-origin: center center !important;
-  animation: kdFinalLogoPulse 2.5s ease-in-out infinite !important;
-  will-change: transform;
-}
+
 
 /* Synchronised vertical divider */
-.intro-screen .intro-logo-button::after {
-  animation: kdFinalDividerPulse 2.5s ease-in-out infinite !important;
-}
+
 
 /* Logo pulse */
-@keyframes kdFinalLogoPulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.15);
-  }
-}
+
 
 /* Divider pulse */
-@keyframes kdFinalDividerPulse {
-  0%, 100% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-  50% {
-    transform: translate(-50%, -50%) scale(1.15);
-  }
-}
+
 
 /* Keep animation until the doors begin opening */
-.intro-screen.is-opening .intro-logo-button img,
-.intro-screen.is-opening .intro-logo-button::after {
-  animation: none !important;
-}
+
 /* FLOATING LEAVES — visibility and soft champagne glow
    Append at the VERY END of css/edited.css.
    Does not change leaf positions, drift paths, timing, logo, or page layout. */
@@ -6042,4 +5627,120 @@ body:not(.intro-locked)::after {
 .invitation-message .invitation-name {
   font-size: clamp(2rem, 3.8vw, 2.45rem) !important;
   line-height: 1.18 !important;
+}
+
+
+/* =====================================================
+   FINAL NAME TYPOGRAPHY — Darleston
+   ===================================================== */
+.hero h1,
+.hero h1 .name-line,
+.hero h1 .amp,
+.invitation-message .invitation-name {
+  font-family: "Darleston", cursive !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+
+.hero h1 {
+  letter-spacing: 0 !important;
+  line-height: 1.05 !important;
+}
+
+.hero h1 .amp {
+  font-size: .62em !important;
+  line-height: 1 !important;
+}
+
+.invitation-message .invitation-name {
+  font-size: clamp(2rem, 3.8vw, 2.45rem) !important;
+  line-height: 1.18 !important;
+}
+
+/* =====================================================
+   SINGLE AUTHORITATIVE KD OPENING LOGO RULESET
+   Keeps the approved size and centre position.
+   The divider is a single fine line in the PNG's central gap.
+   ===================================================== */
+.intro-screen .intro-logo-button {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: clamp(220px, 34vw, 390px) !important;
+  height: clamp(220px, 34vw, 390px) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: translate(-50%, -50%) !important;
+  transform-origin: center center !important;
+  animation: none !important;
+  z-index: 5 !important;
+  overflow: visible !important;
+}
+
+.intro-screen .intro-logo-button img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  transform: scale(1) !important;
+  transform-origin: center center !important;
+  animation: kdLogoPulseFinal 2.5s ease-in-out infinite !important;
+  will-change: transform;
+}
+
+/* The monogram PNG has a central gap, not a printed divider.
+   This adds one thin, restrained gold line without duplicating it. */
+.intro-screen .intro-logo-button::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 1px !important;
+  height: clamp(28px, 3vw, 42px) !important;
+  background: #b8872d !important;
+  opacity: .82 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: translate(-50%, -50%) !important;
+  transform-origin: center center !important;
+  animation: kdDividerPulseFinal 2.5s ease-in-out infinite !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+@keyframes kdLogoPulseFinal {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.10); }
+}
+
+@keyframes kdDividerPulseFinal {
+  0%, 100% { opacity: .72; transform: translate(-50%, -50%) scaleY(1); }
+  50% { opacity: .95; transform: translate(-50%, -50%) scaleY(1.08); }
+}
+
+.intro-screen.is-opening .intro-logo-button,
+.intro-screen.is-opening .intro-logo-button img,
+.intro-screen.is-opening .intro-logo-button::after {
+  animation: none !important;
+}
+
+@media (max-width: 600px) {
+  .intro-screen .intro-logo-button {
+    width: min(86vw, 350px) !important;
+    height: min(86vw, 350px) !important;
+  }
+  .intro-screen .intro-logo-button::after {
+    height: clamp(24px, 7vw, 34px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen .intro-logo-button img,
+  .intro-screen .intro-logo-button::after {
+    animation: none !important;
+  }
 }
