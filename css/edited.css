@@ -4700,6 +4700,7 @@ body:not(.intro-locked)::after {
   background-color: #f8f4eb !important;
   background-image: url("../assets/img/opening-screen-ivory-gold-floral.webp") !important;
   background-repeat: no-repeat !important;
+  background-size: 100vw 100vh !important; /* Android fallback */
   background-size: 100vw 100dvh !important;
   border: 0 !important;
   box-shadow: none !important;
