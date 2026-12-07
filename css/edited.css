@@ -5889,3 +5889,11 @@ body:not(.intro-locked)::after {
     font-size: 1.8rem !important;
   }
 }
+
+
+/* STORY CARD COLOUR ONLY — match the open face to the ivory/gold event blocks. */
+.story-card-back {
+  background: rgba(250, 248, 242, .96) !important;
+  border: 1px solid var(--theme-gold-line) !important;
+  box-shadow: 0 12px 34px rgba(112, 91, 57, .10) !important;
+}
