@@ -5908,3 +5908,18 @@ body:not(.intro-locked)::after {
 .intro-screen .intro-logo-button::after {
   top: calc(50% - 2px) !important;
 }
+
+
+/* GALLERY FIX — show complete portrait photographs without cropping. */
+.gallery-carousel .gallery-grid .gallery-slide.is-active {
+  width: auto !important;
+  max-width: 78% !important;
+  object-fit: contain !important;
+}
+@media (max-width: 600px) {
+  .gallery-carousel .gallery-grid .gallery-slide.is-active {
+    width: auto !important;
+    max-width: 84% !important;
+    object-fit: contain !important;
+  }
+}
