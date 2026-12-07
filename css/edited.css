@@ -5932,3 +5932,10 @@ body:not(.intro-locked)::after {
 .invitation-page :not(.story-card):not(.story-card *) {
   color: #88806b !important;
 }
+
+
+/* FINAL MICRO-ADJUSTMENT — centre the K/D divider visually.
+   Only shifts the divider slightly upward; no other logo properties change. */
+.intro-screen .intro-logo-button::after {
+  top: 49% !important;
+}
