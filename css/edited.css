@@ -4,12 +4,6 @@
 
 /* Darleston calligraphy font */
 @font-face {
-  font-family: "Darleston"/* =========================================================
-   WEDDING INVITATION — CUSTOM STYLES
-   ========================================================= */
-
-/* Darleston calligraphy font */
-@font-face {
   font-family: "Darleston";
   src: url("../assets/fonts/Darleston.otf") format("opentype");
   font-weight: normal;
@@ -5930,3 +5924,9 @@ body:not(.intro-locked)::after {
   animation: none !important;
 }
 
+
+/* FINAL ADJUSTMENT — centre the opening monogram vertically.
+   Keep its current dimensions and the 2.5-second, 15% pulse unchanged. */
+.intro-screen .intro-logo-button {
+  top: 52% !important;
+}
