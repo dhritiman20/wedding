@@ -5481,17 +5481,18 @@ body:not(.intro-locked)::after {
   
 }
 
-/* DECEMBER 6 — mobile invitation vertical spacing.
-   Reduce only the gap between the cover date and invitation wording,
-   then add a clearer pause before the bride's name. */
+/* MOBILE INVITATION SPACING — keep the cover full-screen.
+   Remove the extra section gap while ensuring invitation wording stays
+   below the initial opening viewport. */
 @media (max-width: 600px) {
   .hero {
-    min-height: 82svh !important;
-    min-height: 82dvh !important;
+    min-height: 100svh !important;
+    min-height: 100dvh !important;
   }
 
   .invitation-message {
     min-height: auto !important;
+    margin-top: 0 !important;
     padding-top: 1.25rem !important;
     padding-bottom: 1.5rem !important;
     justify-content: flex-start !important;
@@ -5510,14 +5511,6 @@ body:not(.intro-locked)::after {
 }
 
 
-/* MOBILE: keep the invitation wording below the opening cover.
-   This adds breathing room after the date ornament without moving the
-   centred names/date group or changing the invitation's typography. */
-@media (max-width: 600px) {
-  .invitation-message {
-    margin-top: clamp(9rem, 18vh, 11rem) !important;
-  }
-}
 
 
 /* DECEMBER 6 — opening KD logo size and pulse correction.
