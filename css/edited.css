@@ -5923,3 +5923,12 @@ body:not(.intro-locked)::after {
     height: 92% !important;
   }
 }
+
+
+/* DECEMBER 8 — invitation-wide font colour match.
+   Matches the supplied address reference. The opening logo is outside
+   .invitation-page; the complete Our Story card is explicitly excluded.
+   No layout, typography, imagery, backgrounds, or spacing are changed. */
+.invitation-page :not(.story-card):not(.story-card *) {
+  color: #88806b !important;
+}
