@@ -5930,3 +5930,58 @@ body:not(.intro-locked)::after {
   animation: none !important;
 }
 
+/* =====================================================
+   FINAL OPENING LOGO FIX — DECEMBER 7
+   2.5-second pulse, 15% enlargement, centred position
+   ===================================================== */
+
+.intro-screen .intro-logo-button {
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  animation: none !important;
+}
+
+/* Animate the actual PNG without shifting its position */
+.intro-screen .intro-logo-button img {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: scale(1) !important;
+  transform-origin: center center !important;
+  animation: kdFinalLogoPulse 2.5s ease-in-out infinite !important;
+  will-change: transform;
+}
+
+/* Synchronised vertical divider */
+.intro-screen .intro-logo-button::after {
+  animation: kdFinalDividerPulse 2.5s ease-in-out infinite !important;
+}
+
+/* Logo pulse */
+@keyframes kdFinalLogoPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* Divider pulse */
+@keyframes kdFinalDividerPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+/* Keep animation until the doors begin opening */
+.intro-screen.is-opening .intro-logo-button img,
+.intro-screen.is-opening .intro-logo-button::after {
+  animation: none !important;
+}
+
