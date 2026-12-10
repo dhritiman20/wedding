@@ -5939,3 +5939,21 @@ body:not(.intro-locked)::after {
 .intro-screen .intro-logo-button::after {
   top: 49% !important;
 }
+
+
+/* SCROLL CUE — positioned below the date ornament without affecting layout. */
+.hero .date-ornament::after {
+  content: "Scroll below";
+  position: absolute;
+  top: calc(100% + .55rem);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: Arial, sans-serif;
+  font-size: .68rem;
+  font-weight: 400;
+  letter-spacing: .16em;
+  color: #88806b;
+  line-height: 1;
+  pointer-events: none;
+}
