@@ -5957,3 +5957,38 @@ body:not(.intro-locked)::after {
   line-height: 1;
   pointer-events: none;
 }
+
+
+/* DECEMBER 11 — mobile schedule date/day/time emphasis.
+   Keep date + weekday on one line; preserve the existing card layout and colours. */
+.schedule-card .schedule-date,
+.schedule-card .schedule-day {
+  display: inline !important;
+  white-space: nowrap !important;
+  font-size: clamp(1.12rem, 4.2vw, 1.38rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  letter-spacing: .01em !important;
+}
+
+.schedule-card .schedule-day {
+  margin-left: .28em !important;
+}
+
+.schedule-card .schedule-time {
+  white-space: nowrap !important;
+  font-size: clamp(1.08rem, 4vw, 1.32rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+}
+
+@media (max-width: 380px) {
+  .schedule-card .schedule-date,
+  .schedule-card .schedule-day {
+    font-size: 1.02rem !important;
+  }
+  .schedule-card .schedule-time {
+    font-size: 1rem !important;
+  }
+}
